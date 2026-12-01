@@ -350,6 +350,23 @@
   .starBtn.on{color:var(--orange)}
   .fbRatingText{font-size:12.5px;color:var(--dim);margin:4px 0 0}
   .fbNote{margin-top:0}
+
+  /* Follow-to-unlock Buy */
+  .cardAction{padding:0 12px 12px}
+  .followBox{display:block;background:var(--goldSoft);border:1.5px dashed var(--gold);border-radius:6px;padding:10px;text-align:center}
+  .followBoxText{display:block;font-size:12.5px;font-weight:700;line-height:1.4;margin-bottom:8px;color:var(--text)}
+  .followBtn{display:flex;align-items:center;justify-content:center;min-height:38px;background:#e60023;color:#fff;font-size:12.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:6px 8px;text-align:center;text-decoration:none}
+  .followBtn:hover{background:#c8001e}
+  .unlockLead{font-size:16.5px;line-height:1.55;max-width:62ch;margin:0 0 16px}
+  .unlockNote{font-size:13px;color:var(--dim);margin:14px 0 0;max-width:62ch}
+  .followBig{background:#e60023;border-color:#e60023;min-height:50px;font-size:14px;padding:0 26px}
+  .followBig:hover{background:#c8001e;border-color:#c8001e}
+  /* Simple numbered steps + bigger step text */
+  .numSteps{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:9px;max-width:640px}
+  .numSteps li{display:flex;gap:11px;align-items:flex-start;font-size:16px;line-height:1.5}
+  .numSteps .n{flex:0 0 auto;width:27px;height:27px;border-radius:999px;background:var(--orange);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .steps.big .step h3{font-size:17px}
+  .steps.big .step p{font-size:15.5px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -446,7 +463,7 @@
           <p>A curated quiet-luxury edit — not a crowded marketplace. Browse 18 hand-picked men's outfits, open any look to see every piece plus styling notes, and shop the look.</p>
           <div class="promoActions">
             <a class="promoBtn" href="#looks">Shop All Looks</a>
-            <a class="promoBtn ghost" href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener">Follow on Pinterest ↗</a>
+            <a class="promoBtn ghost" href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener" data-follow="1">Follow on Pinterest ↗</a>
           </div>
         </div>
         <div class="promoImg">
@@ -465,7 +482,7 @@
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f85606" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.9a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
         <div><b>Shop the Look</b><span>Every piece listed — buy on the shop page</span></div>
       </a>
-      <a class="trust" href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener">
+      <a class="trust" href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener" data-follow="1">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f85606" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-4.5L5 21V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
         <div><b>Follow on Pinterest</b><span>Save every look in your own account</span></div>
       </a>
@@ -474,6 +491,32 @@
         <div><b>Sell With Us</b><span>Brands list products via the owner</span></div>
       </a>
     </div>
+
+    <!-- ===== FOLLOW TO UNLOCK BUY ===== -->
+    <section class="panel" id="unlock" aria-label="Follow to unlock Buy">
+      <div id="unlockBefore">
+        <div class="panelHead">
+          <h2 class="panelTitle">Follow to Unlock Buy</h2>
+          <p>One tap — it is free.</p>
+        </div>
+        <p class="unlockLead">The Buy buttons on the looks are locked. Follow us on Pinterest and they open automatically.</p>
+        <ol class="numSteps">
+          <li><span class="n">1</span><span>Tap the red Follow button below — Pinterest opens.</span></li>
+          <li><span class="n">2</span><span>Tap Follow on @editbytimeless there.</span></li>
+          <li><span class="n">3</span><span>Come back here — every Buy button is open.</span></li>
+        </ol>
+        <a class="btn followBig" href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener" data-follow="1">Follow on Pinterest ↗</a>
+        <p class="unlockNote">You can still browse and search all looks without following. This page cannot check Pinterest — tapping Follow here opens the Buy buttons for this visit only.</p>
+      </div>
+      <div id="unlockAfter" hidden>
+        <div class="panelHead">
+          <h2 class="panelTitle">Thanks for following!</h2>
+          <p>Buy is open.</p>
+        </div>
+        <p class="unlockLead">Buy buttons are now open on every look. Tap Buy / Shop the Look on any look. Shop links are coming soon — Owner Himel is adding real links.</p>
+        <a class="btn" href="#looks">See the Looks — Buy Is Open</a>
+      </div>
+    </section>
 
     <!-- ===== STYLE FINDER ===== -->
     <section class="panel" id="finder" aria-label="Style finder">
@@ -570,12 +613,12 @@
     <section class="panel" id="buy" aria-label="How to buy">
       <div class="panelHead">
         <h2 class="panelTitle">How to Buy</h2>
-        <p>Three simple steps — buying happens on the real shop's page.</p>
+        <p>Three easy steps.</p>
       </div>
-      <div class="steps">
-        <div class="step"><b>01</b><h3>Choose a look</h3><p>Browse the looks above, use search, or pick a category. Tap any photo to open the full outfit and see every piece in it.</p></div>
-        <div class="step"><b>02</b><h3>Tap Buy / Shop the Look</h3><p>Every look has a big orange Buy / Shop the Look button. Prices and shop links are coming soon — Owner Himel is adding real links look by look.</p></div>
-        <div class="step"><b>03</b><h3>Buy on the shop page</h3><p>When a link goes live, it takes you to the real shop's page, where you pay and place your order there. This page has no cart or checkout of its own.</p></div>
+      <div class="steps big">
+        <div class="step"><b>01</b><h3>Follow on Pinterest</h3><p>Tap a Follow button on this page. Pinterest opens — tap Follow on @editbytimeless there.</p></div>
+        <div class="step"><b>02</b><h3>Buy buttons open</h3><p>Come back to this page. The Buy buttons open by themselves. No sign-up, no password.</p></div>
+        <div class="step"><b>03</b><h3>Tap Buy / Shop the Look</h3><p>Tap Buy on the look you like. Shop links are coming soon — Owner Himel is adding real links. When a link is live, you buy and pay on the real shop's page.</p></div>
       </div>
     </section>
 
@@ -585,11 +628,11 @@
         <h2 class="panelTitle">Sell on The Timeless Edit</h2>
         <p>For sellers &amp; brands · Owner: Himel</p>
       </div>
-      <p class="dim" style="max-width:68ch;margin:0 0 16px">Want to sell your menswear, footwear, or accessories to men who love timeless style? You can list products here through the owner — there are no seller accounts on this page, and the owner personally approves and adds every product from the private Owner Studio.</p>
-      <div class="steps">
-        <div class="step"><b>01</b><h3>Message the owner</h3><p>Contact Owner Himel on Pinterest <strong style="color:var(--text)">@editbytimeless</strong> with your brand, product photos, real price, and your shop link.</p></div>
-        <div class="step"><b>02</b><h3>Owner lists it</h3><p>If your product fits timeless, quiet-luxury style, Himel adds it as a look or a Sponsored Pick from the private Owner Studio.</p></div>
-        <div class="step"><b>03</b><h3>Shoppers buy from you</h3><p>Your product gets a Buy / Shop the Look button linking to your real shop page — shoppers pay and order there, with you.</p></div>
+      <p class="dim" style="max-width:68ch;margin:0 0 16px;font-size:15.5px">Do you sell men's clothes, shoes, or accessories? You can sell here through the owner. It is simple: there are no seller accounts on this page — Owner Himel adds every product himself.</p>
+      <div class="steps big">
+        <div class="step"><b>01</b><h3>Message the owner</h3><p>Send a message to @editbytimeless on Pinterest: your brand name, product photos, the real price, and your shop link.</p></div>
+        <div class="step"><b>02</b><h3>Owner lists it</h3><p>If your product fits timeless style, Himel adds it to this website himself.</p></div>
+        <div class="step"><b>03</b><h3>Shoppers buy from you</h3><p>Your product gets a Buy button. The button goes to your shop page — shoppers pay you there.</p></div>
       </div>
       <div class="actions">
         <a class="btn" href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener">Sell With Us — Message on Pinterest ↗</a>
@@ -663,7 +706,7 @@
           </ul>
           <span class="ownerChip">Owner: Himel</span>
           <div class="actions">
-            <a class="btn" href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener">Follow @editbytimeless ↗</a>
+            <a class="btn" href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener" data-follow="1">Follow @editbytimeless ↗</a>
           </div>
         </div>
       </div>
@@ -723,18 +766,18 @@
         <h2 class="panelTitle">Join The Timeless Edit</h2>
         <p>Two ways to join — pick either one.</p>
       </div>
-      <p class="dim" style="max-width:64ch;margin:0">We never ask for a password on this website. Choose how you want to stay connected with <strong style="color:var(--text)">The Timeless Edit</strong> by Himel:</p>
+      <p class="dim" style="max-width:64ch;margin:0;font-size:15.5px">Joining is free and takes 10 seconds. We never ask for a password on this website. Pick one way to join:</p>
       <div class="joinGrid">
         <div class="joinCard">
           <span class="optTag">Option A · Available now</span>
           <h3>Follow on Pinterest</h3>
-          <p>Follow <strong style="color:var(--text)">@editbytimeless</strong> on Pinterest to save every look you love, see new boards first, and shop the looks as links go live. Free — your saves stay in your own Pinterest account.</p>
-          <a class="btn" href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener">Follow on Pinterest @editbytimeless ↗</a>
+          <p>Tap the button below. Follow <strong style="color:var(--text)">@editbytimeless</strong> on Pinterest. You see new looks first — and following opens the Buy buttons on this page.</p>
+          <a class="btn" href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener" data-follow="1">Follow on Pinterest @editbytimeless ↗</a>
         </div>
         <div class="joinCard">
           <span class="optTag" style="background:var(--dim)">Option B · Coming soon</span>
           <h3>Sign up by email form</h3>
-          <p>Email sign-up form coming soon — owner will add the form link. When it opens, you will be able to leave your name and email to get new-outfit alerts and help improve the website. No form and no password fields until the real link is added.</p>
+          <p>Email sign-up is coming soon. When the owner adds the form link, you can leave your name and email to get new-look alerts. There is no form yet — and we never ask for a password.</p>
           <span class="btn disabled" aria-disabled="true">Email Sign-Up Form — Coming Soon</span>
         </div>
       </div>
@@ -747,7 +790,12 @@
         <h2 class="panelTitle">Feedback</h2>
         <p>Tell Himel what works — and what to improve.</p>
       </div>
-      <p class="dim" style="max-width:68ch;margin:0 0 16px">Share your thoughts about the website and the looks — what you love, what is missing, and what should improve. It helps Himel make The Timeless Edit better.</p>
+      <p class="dim" style="max-width:68ch;margin:0 0 16px;font-size:15.5px">Share your thoughts in 3 easy steps. It helps Himel make this website better.</p>
+      <ol class="numSteps">
+        <li><span class="n">1</span><span>Tap the stars to rate your visit.</span></li>
+        <li><span class="n">2</span><span>Write what you liked — and what we should fix.</span></li>
+        <li><span class="n">3</span><span>Tap “Send Feedback”, then send it on Pinterest with the button below — this page cannot send it yet.</span></li>
+      </ol>
       <form class="fbForm" id="feedbackForm">
         <div class="fbField">
           <label for="fbName">Your name (optional)</label>
@@ -788,18 +836,23 @@
         <h2 class="panelTitle">Need Help? Report a Problem</h2>
         <p>Something broken, wrong, or confusing? Tell the owner.</p>
       </div>
-      <p class="dim" style="max-width:68ch;margin:0">If a photo does not load, a link looks wrong, or anything on this website is hard to use, please tell Owner Himel so it can be fixed.</p>
+      <p class="dim" style="max-width:68ch;margin:0 0 16px;font-size:15.5px">If a photo does not load, a link looks wrong, or anything on this website is hard to use, please tell Owner Himel so it can be fixed.</p>
+      <ol class="numSteps">
+        <li><span class="n">1</span><span>Tap the Email button below.</span></li>
+        <li><span class="n">2</span><span>Your email app opens. The address Timeless56@email.com is already filled in.</span></li>
+        <li><span class="n">3</span><span>Write your problem and send the email. Himel reads it and fixes it.</span></li>
+      </ol>
       <div class="joinGrid">
         <div class="joinCard">
           <span class="optTag">Email · Available now</span>
           <h3>Email us</h3>
-          <p>Email Owner Himel at <strong style="color:var(--text)">Timeless56@email.com</strong> about any problem with this website — a photo that does not load, a wrong link, or anything hard to use. Tap the button to open your email app and write to the owner directly.</p>
+          <p>Tap the button below. Your email app opens with the owner's address filled in: <strong style="color:var(--text)">Timeless56@email.com</strong>. Write your problem and send.</p>
           <a class="btn" href="mailto:Timeless56@email.com">Email Us — Timeless56@email.com ↗</a>
         </div>
         <div class="joinCard">
           <span class="optTag">Available now</span>
           <h3>Message on Pinterest</h3>
-          <p>For now, the working way to report a problem is a message on Pinterest. Tell Himel what went wrong — which look or page, and what happened — and he will look into it.</p>
+          <p>You can also message Himel on Pinterest. Tell him which page or look has the problem, and what happened.</p>
           <a class="btn" href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener">Report a Problem on Pinterest ↗</a>
         </div>
       </div>
@@ -810,7 +863,7 @@
       <h2>Follow The Timeless Edit on Pinterest</h2>
       <p>New timeless outfits, saved boards, and shopping ideas — follow <strong style="color:#fff">@editbytimeless</strong> so you never miss a look.</p>
       <div class="actions" style="justify-content:center">
-        <a class="btn" href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener" style="background:#fff;color:var(--orange-dark);border-color:#fff">Follow @editbytimeless ↗</a>
+        <a class="btn" href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener" data-follow="1" style="background:#fff;color:var(--orange-dark);border-color:#fff">Follow @editbytimeless ↗</a>
       </div>
     </section>
   </div>
@@ -879,7 +932,7 @@
         <h3 id="modalTitle"></h3>
         <p id="modalDesc"></p>
         <p class="modalPrice">Price coming soon</p>
-        <span class="shopBtn" style="min-height:46px;font-size:14px">Buy / Shop the Look — links coming soon</span>
+        <div id="modalBuy"></div>
         <div class="tipBox">
           <b>How to wear it — styling notes</b>
           <p id="modalTip"></p>
@@ -926,6 +979,7 @@ var BOARDS = [
 ];
 var activeBoard = "All";
 var savedOnly = false;
+var followed = false;
 var saved = {};
 var currentLook = null;
 var overlay = document.getElementById("overlay");
@@ -1181,7 +1235,42 @@ var I18N = {
   "3":"৩",
   "01":"০১",
   "02":"০২",
-  "03":"০৩"
+  "03":"০৩",
+  "1":"১",
+  "Follow to Unlock Buy":"কিনতে ফলো করে আনলক করুন",
+  "One tap — it is free.":"একটি ট্যাপ — সম্পূর্ণ ফ্রি।",
+  "The Buy buttons on the looks are locked. Follow us on Pinterest and they open automatically.":"লুকগুলোর কেনার বোতাম বন্ধ আছে। Pinterest-এ আমাদের ফলো করুন — বোতামগুলো নিজে থেকেই খুলে যাবে।",
+  "Tap the red Follow button below — Pinterest opens.":"নিচের লাল Follow বোতামে ট্যাপ করুন — Pinterest খুলবে।",
+  "Tap Follow on @editbytimeless there.":"সেখানে @editbytimeless-কে Follow করুন।",
+  "Come back here — every Buy button is open.":"এখানে ফিরে আসুন — প্রতিটি কেনার বোতাম খোলা থাকবে।",
+  "You can still browse and search all looks without following. This page cannot check Pinterest — tapping Follow here opens the Buy buttons for this visit only.":"ফলো না করেও সব লুক দেখা ও খোঁজা যায়। এই পেজ Pinterest যাচাই করতে পারে না — এখানে Follow-এ ট্যাপ করলেই শুধু এই ভিজিটের জন্য কেনার বোতাম খুলে যায়।",
+  "Thanks for following!":"ফলো করার জন্য ধন্যবাদ!",
+  "Buy is open.":"কেনা খোলা আছে।",
+  "Buy buttons are now open on every look. Tap Buy / Shop the Look on any look. Shop links are coming soon — Owner Himel is adding real links.":"এখন প্রতিটি লুকে কেনার বোতাম খোলা আছে। যেকোনো লুকে কিনুন / লুকটি কিনুন-এ ট্যাপ করুন। শপ লিংক শীঘ্রই আসছে — মালিক Himel আসল লিংক যোগ করছেন।",
+  "See the Looks — Buy Is Open":"লুকগুলো দেখুন — কেনা খোলা আছে",
+  "Three easy steps.":"তিনটি সহজ ধাপ।",
+  "Tap a Follow button on this page. Pinterest opens — tap Follow on @editbytimeless there.":"এই পেজের যেকোনো Follow বোতামে ট্যাপ করুন। Pinterest খুলবে — সেখানে @editbytimeless-কে Follow করুন।",
+  "Buy buttons open":"কেনার বোতাম খুলে যায়",
+  "Come back to this page. The Buy buttons open by themselves. No sign-up, no password.":"এই পেজে ফিরে আসুন। কেনার বোতাম নিজে থেকেই খুলে যায়। কোনো সাইন-আপ নেই, পাসওয়ার্ড নেই।",
+  "Tap Buy on the look you like. Shop links are coming soon — Owner Himel is adding real links. When a link is live, you buy and pay on the real shop's page.":"পছন্দের লুকে Buy-এ ট্যাপ করুন। শপ লিংক শীঘ্রই আসছে — মালিক Himel আসল লিংক যোগ করছেন। লিংক চালু হলে আপনি আসল দোকানের পেজে কিনে পেমেন্ট করবেন।",
+  "Do you sell men's clothes, shoes, or accessories? You can sell here through the owner. It is simple: there are no seller accounts on this page — Owner Himel adds every product himself.":"আপনি কি পুরুষদের পোশাক, জুতা বা অ্যাক্সেসরিজ বিক্রি করেন? মালিকের মাধ্যমে এখানে বিক্রি করতে পারবেন। খুব সহজ: এই পেজে কোনো বিক্রেতা অ্যাকাউন্ট নেই — মালিক Himel নিজে প্রতিটি পণ্য যোগ করেন।",
+  "Send a message to @editbytimeless on Pinterest: your brand name, product photos, the real price, and your shop link.":"Pinterest-এ @editbytimeless-কে মেসেজ পাঠান: আপনার ব্র্যান্ডের নাম, পণ্যের ছবি, আসল দাম এবং আপনার দোকানের লিংক।",
+  "If your product fits timeless style, Himel adds it to this website himself.":"আপনার পণ্য কালজয়ী স্টাইলের সাথে মিললে Himel নিজে তা এই ওয়েবসাইটে যোগ করেন।",
+  "Your product gets a Buy button. The button goes to your shop page — shoppers pay you there.":"আপনার পণ্যে একটি Buy বোতাম থাকবে। বোতামটি আপনার দোকানের পেজে যাবে — ক্রেতারা সেখানে আপনাকেই পেমেন্ট করবেন।",
+  "Joining is free and takes 10 seconds. We never ask for a password on this website. Pick one way to join:":"যোগ দেওয়া ফ্রি এবং মাত্র ১০ সেকেন্ড লাগে। আমরা এই ওয়েবসাইটে কখনো পাসওয়ার্ড চাই না। যোগ দেওয়ার একটি উপায় বেছে নিন:",
+  "Tap the button below. Follow":"নিচের বোতামে ট্যাপ করুন। ফলো করুন",
+  "on Pinterest. You see new looks first — and following opens the Buy buttons on this page.":"Pinterest-এ। নতুন লুক সবার আগে দেখবেন — আর ফলো করলে এই পেজের কেনার বোতাম খুলে যায়।",
+  "Email sign-up is coming soon. When the owner adds the form link, you can leave your name and email to get new-look alerts. There is no form yet — and we never ask for a password.":"ইমেইল সাইন-আপ শীঘ্রই আসছে। মালিক ফর্মের লিংক যোগ করলে আপনি নাম ও ইমেইল দিয়ে নতুন লুকের খবর পেতে পারবেন। এখনো কোনো ফর্ম নেই — আর আমরা কখনো পাসওয়ার্ড চাই না।",
+  "Share your thoughts in 3 easy steps. It helps Himel make this website better.":"৩টি সহজ ধাপে আপনার মতামত জানান। এটি Himel-কে এই ওয়েবসাইট আরও ভালো করতে সাহায্য করে।",
+  "Tap the stars to rate your visit.":"আপনার ভিজিট রেট করতে তারাগুলোতে ট্যাপ করুন।",
+  "Write what you liked — and what we should fix.":"কী ভালো লেগেছে লিখুন — আর কী ঠিক করা উচিত তাও লিখুন।",
+  "Tap “Send Feedback”, then send it on Pinterest with the button below — this page cannot send it yet.":"“মতামত পাঠান”-এ ট্যাপ করুন, তারপর নিচের বোতাম দিয়ে Pinterest-এ পাঠান — এই পেজ এখনো নিজে থেকে পাঠাতে পারে না।",
+  "Tap the Email button below.":"নিচের Email বোতামে ট্যাপ করুন।",
+  "Your email app opens. The address Timeless56@email.com is already filled in.":"আপনার ইমেইল অ্যাপ খুলবে। Timeless56@email.com ঠিকানাটি আগেই বসানো থাকবে।",
+  "Write your problem and send the email. Himel reads it and fixes it.":"আপনার সমস্যা লিখে ইমেইলটি পাঠিয়ে দিন। Himel তা পড়ে ঠিক করে দেবেন।",
+  "Tap the button below. Your email app opens with the owner's address filled in:":"নিচের বোতামে ট্যাপ করুন। আপনার ইমেইল অ্যাপ খুলবে, মালিকের ঠিকানা আগেই বসানো আছে:",
+  ". Write your problem and send.":"। আপনার সমস্যা লিখে পাঠিয়ে দিন।",
+  "You can also message Himel on Pinterest. Tell him which page or look has the problem, and what happened.":"আপনি Pinterest-এও Himel-কে মেসেজ করতে পারেন। কোন পেজ বা লুকে সমস্যা আছে এবং কী ঘটেছে তা জানান।"
 };
 var BN_BOARDS = {
   "Minimalist Fashion Inspiration":"মিনিমালিস্ট ফ্যাশন অনুপ্রেরণা",
@@ -1200,7 +1289,11 @@ var STR = {
   buyBtn:{en:"Buy / Shop the Look",bn:"কিনুন / লুকটি কিনুন"},
   exclusive:{en:"Exclusive Edit",bn:"এক্সক্লুসিভ এডিট"},
   shopLinkSoon:{en:"Shop link coming soon",bn:"শপ লিংক শীঘ্রই আসছে"},
-  all:{en:"All",bn:"সব"}
+  all:{en:"All",bn:"সব"},
+  followPrompt:{en:"Follow on Pinterest to unlock Buy",bn:"কেনা খুলতে Pinterest-এ ফলো করুন"},
+  followBtn:{en:"Follow on Pinterest",bn:"Pinterest-এ ফলো করুন"},
+  modalFollowText:{en:"Follow on Pinterest to see the Buy button",bn:"কেনার বোতাম দেখতে Pinterest-এ ফলো করুন"},
+  modalBuySoon:{en:"Buy / Shop the Look — links coming soon",bn:"কিনুন / লুকটি কিনুন — লিংক শীঘ্রই আসছে"}
 };
 function t(k){ return STR[k][lang]; }
 function bnDigits(s){ return String(s).replace(/[0-9]/g, function(d){ return "০১২৩৪৫৬৭৮৯".charAt(+d); }); }
@@ -1257,7 +1350,7 @@ function setLang(l){
   document.getElementById("fbName").placeholder = bn ? "ঐচ্ছিক — আপনার নাম" : "Optional — your name";
   document.getElementById("fbMsg").placeholder = bn ? "কী ভালো লেগেছে? কী উন্নত করা উচিত?" : "What did you like? What should we improve?";
   translateStatic(l);
-  renderFeatured(); renderBoards(); renderPills(); renderLooks(); updateSavedUI();
+  renderFeatured(); renderBoards(); renderPills(); renderLooks(); updateSavedUI(); updateModalBuy();
   updateRatingLabel();
   var note = document.getElementById("fbNote");
   if(!note.hidden) note.textContent = fbNoteText();
@@ -1282,8 +1375,11 @@ function cardHTML(l){
     + '<span class="cardBody"><span class="cardBoard">'+esc(boardName(l.board))+'</span>'
     + '<h3>'+esc(l.title)+'</h3>'
     + '<span class="price">'+t("priceSoon")+'</span>'
-    + '<span class="priceNote">'+piecesNote(l.pieces.length)+'</span>'
-    + '<span class="shopBtn">'+t("buyBtn")+'</span></span></button></div>';
+    + '<span class="priceNote">'+piecesNote(l.pieces.length)+'</span></span></button>'
+    + '<div class="cardAction">'+(followed
+      ? '<span class="shopBtn">'+t("buyBtn")+'</span>'
+      : '<span class="followBox"><span class="followBoxText">'+t("followPrompt")+'</span><a class="followBtn" href="'+PINTEREST_URL+'" target="_blank" rel="noopener" data-follow="1">'+t("followBtn")+'</a></span>')
+    + '</div></div>';
 }
 function renderFeatured(){
   document.getElementById("featuredGrid").innerHTML = LOOKS.filter(function(l){return l.featured;}).map(cardHTML).join("");
@@ -1338,6 +1434,21 @@ function updateSavedUI(){
       : (saved[currentLook] ? "Saved ✓ — Tap to Remove" : "Save This Look — This Visit");
   }
 }
+function updateModalBuy(){
+  var el = document.getElementById("modalBuy");
+  if(!el) return;
+  el.innerHTML = followed
+    ? '<span class="shopBtn" style="min-height:46px;font-size:14px">'+t("modalBuySoon")+'</span>'
+    : '<span class="followBox"><span class="followBoxText">'+t("modalFollowText")+'</span><a class="followBtn" href="'+PINTEREST_URL+'" target="_blank" rel="noopener" data-follow="1" style="min-height:46px;font-size:14px">'+t("followBtn")+'</a></span>';
+}
+function unlockFollow(){
+  if(followed) return;
+  followed = true;
+  var b = document.getElementById("unlockBefore"), a = document.getElementById("unlockAfter");
+  if(b) b.hidden = true;
+  if(a) a.hidden = false;
+  renderFeatured(); renderLooks(); updateModalBuy();
+}
 function toggleSaved(id){
   if(saved[id]){ delete saved[id]; } else { saved[id] = true; }
   renderFeatured(); renderLooks(); updateSavedUI();
@@ -1353,6 +1464,7 @@ function openLook(id){
   document.getElementById("modalDesc").textContent = l.description;
   document.getElementById("modalTip").textContent = l.tip;
   document.getElementById("modalPieces").innerHTML = piecesHTML(l);
+  updateModalBuy();
   updateSavedUI();
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
@@ -1372,6 +1484,8 @@ function runSearch(q){
   document.getElementById("looks").scrollIntoView({behavior:"smooth"});
 }
 document.addEventListener("click", function(e){
+  var fol = e.target.closest("[data-follow]");
+  if(fol){ unlockFollow(); }
   var heart = e.target.closest("[data-heart]");
   if(heart){ toggleSaved(heart.getAttribute("data-heart")); return; }
   var openBtn = e.target.closest("[data-open]");
@@ -1430,7 +1544,7 @@ document.getElementById("feedbackForm").addEventListener("submit", function(e){
   note.scrollIntoView({behavior:"smooth", block:"center"});
 });
 
-renderFeatured(); renderBoards(); renderPills(); renderLooks(); updateSavedUI();
+renderFeatured(); renderBoards(); renderPills(); renderLooks(); updateSavedUI(); updateModalBuy();
 </script>
 </body>
 </html>
