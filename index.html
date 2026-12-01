@@ -18,7 +18,7 @@
 <title>The Timeless Edit — Timeless Men's Style & Quiet Luxury</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#f1f1f3; --surface:#ffffff; --surface2:#fafafa;
@@ -327,6 +327,24 @@
   .pieces li span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:700;text-align:right}
   .closeBtn{position:sticky;top:0;float:right;margin:10px 10px 0 0;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:20px;line-height:1;z-index:2}
   .modalDisc{font-size:12px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+
+  /* Language switcher */
+  .langSwitch{display:inline-flex;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;overflow:hidden;margin-left:12px;flex:0 0 auto}
+  .langBtn{background:transparent;border:0;color:#e8e8ea;font-size:12.5px;font-weight:700;padding:5px 13px;cursor:pointer;min-height:30px}
+  .langBtn.active{background:var(--gold);color:#26221a}
+  body.bn{font-family:"Noto Sans Bengali",Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.65}
+  body.bn .brand b,body.bn .promoBody h1,body.bn .followBand h2,body.bn .footBrand,body.bn .whyCard h3 .k{font-family:"Noto Sans Bengali",Roboto,sans-serif}
+
+  /* Feedback */
+  .fbForm{display:grid;gap:14px;max-width:640px}
+  .fbField label,.fbLbl{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px}
+  .fbField input,.fbField textarea{width:100%;border:1.5px solid var(--line);border-radius:6px;background:var(--surface2);color:var(--text);padding:11px 12px;font:inherit}
+  .fbField input:focus,.fbField textarea:focus{outline:2px solid var(--orange);outline-offset:1px}
+  .stars{display:flex;gap:2px}
+  .starBtn{background:none;border:0;font-size:32px;line-height:1;cursor:pointer;color:var(--line);padding:4px;min-width:44px;min-height:44px}
+  .starBtn.on{color:var(--orange)}
+  .fbRatingText{font-size:12.5px;color:var(--dim);margin:4px 0 0}
+  .fbNote{margin-top:0}
 </style>
 </head>
 <body>
@@ -341,8 +359,14 @@
       <a href="#dashboard">Dashboard</a>
       <a href="#join">Sign In</a>
       <a href="#join">Sign Up</a>
+      <a href="#feedback">Feedback</a>
+      <a href="#help">Help</a>
       <a href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener">Pinterest ↗</a>
     </nav>
+    <div class="langSwitch" role="group" aria-label="Language">
+      <button class="langBtn active" type="button" id="langEn" aria-pressed="true">EN</button>
+      <button class="langBtn" type="button" id="langBn" aria-pressed="false">বাংলা</button>
+    </div>
   </div>
 </div>
 
@@ -711,6 +735,70 @@
       <p style="font-size:12.5px;color:var(--dim);margin:14px 0 0;text-align:center">Just browsing? <a href="#looks" style="color:var(--orange-dark);font-weight:700">Browse all looks as a guest →</a></p>
     </section>
 
+    <!-- ===== FEEDBACK ===== -->
+    <section class="panel" id="feedback" aria-label="Feedback">
+      <div class="panelHead">
+        <h2 class="panelTitle">Feedback</h2>
+        <p>Tell Himel what works — and what to improve.</p>
+      </div>
+      <p class="dim" style="max-width:68ch;margin:0 0 16px">Share your thoughts about the website and the looks — what you love, what is missing, and what should improve. It helps Himel make The Timeless Edit better.</p>
+      <form class="fbForm" id="feedbackForm">
+        <div class="fbField">
+          <label for="fbName">Your name (optional)</label>
+          <input id="fbName" type="text" autocomplete="name" placeholder="Optional — your name">
+        </div>
+        <div class="fbField">
+          <span class="fbLbl">Rate your visit</span>
+          <div class="stars" role="group" aria-label="Star rating">
+            <button class="starBtn" type="button" data-star="1" aria-pressed="false" aria-label="1 star">★</button>
+            <button class="starBtn" type="button" data-star="2" aria-pressed="false" aria-label="2 stars">★</button>
+            <button class="starBtn" type="button" data-star="3" aria-pressed="false" aria-label="3 stars">★</button>
+            <button class="starBtn" type="button" data-star="4" aria-pressed="false" aria-label="4 stars">★</button>
+            <button class="starBtn" type="button" data-star="5" aria-pressed="false" aria-label="5 stars">★</button>
+          </div>
+          <p class="fbRatingText" id="fbRatingText">Tap a star to rate</p>
+        </div>
+        <div class="fbField">
+          <label for="fbMsg">Your feedback</label>
+          <textarea id="fbMsg" rows="4" placeholder="What did you like? What should we improve?"></textarea>
+        </div>
+        <div>
+          <button class="btn" type="submit">Send Feedback</button>
+        </div>
+        <p class="notice fbNote" id="fbNote" hidden></p>
+      </form>
+      <div class="notice">
+        <b>Honest note:</b> This page cannot send or save feedback by itself yet — feedback sending opens soon, when Owner Himel adds a real feedback form link. Until then, the working way to share feedback is a message on Pinterest.
+        <div class="actions">
+          <a class="btn" href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener">Send Feedback via Pinterest ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HELP / REPORT A PROBLEM ===== -->
+    <!-- Owner contact email: Timeless56@email.com — live as a mailto link in the first card below and in the footer. -->
+    <section class="panel" id="help" aria-label="Help and report a problem">
+      <div class="panelHead">
+        <h2 class="panelTitle">Need Help? Report a Problem</h2>
+        <p>Something broken, wrong, or confusing? Tell the owner.</p>
+      </div>
+      <p class="dim" style="max-width:68ch;margin:0">If a photo does not load, a link looks wrong, or anything on this website is hard to use, please tell Owner Himel so it can be fixed.</p>
+      <div class="joinGrid">
+        <div class="joinCard">
+          <span class="optTag">Email · Available now</span>
+          <h3>Email us</h3>
+          <p>Email Owner Himel at <strong style="color:var(--text)">Timeless56@email.com</strong> about any problem with this website — a photo that does not load, a wrong link, or anything hard to use. Tap the button to open your email app and write to the owner directly.</p>
+          <a class="btn" href="mailto:Timeless56@email.com">Email Us — Timeless56@email.com ↗</a>
+        </div>
+        <div class="joinCard">
+          <span class="optTag">Available now</span>
+          <h3>Message on Pinterest</h3>
+          <p>For now, the working way to report a problem is a message on Pinterest. Tell Himel what went wrong — which look or page, and what happened — and he will look into it.</p>
+          <a class="btn" href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener">Report a Problem on Pinterest ↗</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== FOLLOW BAND ===== -->
     <section class="followBand" aria-label="Follow on Pinterest">
       <h2>Follow The Timeless Edit on Pinterest</h2>
@@ -730,6 +818,7 @@
         <p class="footBrand">The Timeless Edit</p>
         <p style="margin:8px 0 0">Curating Timeless Men's Style | Old Money Aesthetic &amp; Quiet Luxury</p>
         <p style="margin:8px 0 0"><strong style="color:#fff">Owner: Himel</strong> · @editbytimeless on Pinterest</p>
+        <p style="margin:8px 0 0">Email: <a href="mailto:Timeless56@email.com" style="display:inline;padding:0;color:#fff;font-weight:700">Timeless56@email.com</a></p>
       </div>
       <div>
         <h4>Shop</h4>
@@ -754,6 +843,8 @@
         <h4>About</h4>
         <a href="#about">About the Brand</a>
         <a href="#join">Sign Up / Sign In</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#help">Help / Report a Problem</a>
         <a href="#top">Back to Top</a>
       </div>
       <div>
@@ -833,6 +924,341 @@ var currentLook = null;
 var overlay = document.getElementById("overlay");
 var lastFocus = null;
 
+/* ===== Language: English / বাংলা — kept for this visit only, nothing is saved ===== */
+var lang = "en";
+var I18N = {
+  "THE TIMELESS EDIT PREMIUM · PREMIUM CURATED":"THE TIMELESS EDIT PREMIUM · প্রিমিয়াম কিউরেটেড",
+  "Sell With Us":"আমাদের সাথে বিক্রি করুন",
+  "Advertise":"বিজ্ঞাপন",
+  "Advertisement":"বিজ্ঞাপন",
+  "Dashboard":"ড্যাশবোর্ড",
+  "Sign In":"সাইন ইন",
+  "Sign Up":"সাইন আপ",
+  "Feedback":"মতামত",
+  "@editbytimeless · Timeless Men's Style":"@editbytimeless · কালজয়ী পুরুষদের স্টাইল",
+  "Search":"খুঁজুন",
+  "Popular:":"জনপ্রিয়:",
+  "Linen":"লিনেন",
+  "Blazer":"ব্লেজার",
+  "Loafers":"লোফার্স",
+  "Neutrals":"নিউট্রাল রং",
+  "Summer":"গ্রীষ্ম",
+  "Account":"অ্যাকাউন্ট",
+  "Saved":"সংরক্ষিত",
+  "Buy":"কিনুন",
+  "⚡ Flash Picks":"⚡ ফ্ল্যাশ পিকস",
+  "Flash Picks":"ফ্ল্যাশ পিকস",
+  "Sponsored":"স্পনসরড",
+  "Shop by Category":"ক্যাটাগরি অনুযায়ী কিনুন",
+  "Four curated boards — nothing else. No clutter.":"চারটি বাছাই করা বোর্ড — আর কিছুই নয়। কোনো অগোছালো ভিড় নেই।",
+  "3 looks":"৩টি লুক",
+  "How to Buy":"কীভাবে কিনবেন",
+  "3 steps":"৩টি ধাপ",
+  "Open":"খোলা আছে",
+  "Owner Dashboard":"মালিকের ড্যাশবোর্ড",
+  "Exclusive Edit":"এক্সক্লুসিভ এডিট",
+  "Timeless style,":"কালজয়ী স্টাইল,",
+  "never loud.":"কখনো উচ্চকিত নয়।",
+  "A curated quiet-luxury edit — not a crowded marketplace. Browse 18 hand-picked men's outfits, open any look to see every piece plus styling notes, and shop the look.":"একটি বাছাই করা কোয়ায়েট-লাক্সারি এডিট — ভিড়ভাট্টার বাজার নয়। হাতে বাছাই করা ১৮টি পুরুষদের পোশাক দেখুন, যেকোনো লুক খুলে প্রতিটি পিস ও স্টাইলিং নোট দেখুন, আর লুকটি কিনুন।",
+  "Shop All Looks":"সব লুক দেখুন",
+  "Follow on Pinterest ↗":"Pinterest-এ ফলো করুন ↗",
+  "Curated Looks":"বাছাই করা লুক",
+  "Hand-picked by Himel — timeless only":"Himel-এর হাতে বাছাই — শুধু কালজয়ী",
+  "Shop the Look":"লুকটি কিনুন",
+  "Every piece listed — buy on the shop page":"প্রতিটি পিস তালিকাভুক্ত — দোকানের পেজে কিনুন",
+  "Follow on Pinterest":"Pinterest-এ ফলো করুন",
+  "Save every look in your own account":"প্রতিটি লুক আপনার নিজের অ্যাকাউন্টে সেভ করুন",
+  "Brands list products via the owner":"ব্র্যান্ডগুলো মালিকের মাধ্যমে পণ্য তালিকাভুক্ত করে",
+  "Style Finder":"স্টাইল ফাইন্ডার",
+  "Find your look in seconds — pick a mood or a board.":"সেকেন্ডেই আপনার লুক খুঁজে নিন — একটি মুড বা একটি বোর্ড বেছে নিন।",
+  "Summer & Linen":"গ্রীষ্ম ও লিনেন",
+  "Classic Blazer":"ক্লাসিক ব্লেজার",
+  "Minimal Neutrals":"মিনিমাল নিউট্রাল",
+  "Office Ready":"অফিসের জন্য তৈরি",
+  "Evening Look":"সন্ধ্যার লুক",
+  "By the Sea":"সমুদ্রের পাড়ে",
+  "Coats & Layers":"কোট ও লেয়ার",
+  "Style Finder uses the same search and board filters as the header — or tap the heart on any look to keep it in your Saved list for this visit. For keeps, save it on Pinterest.":"স্টাইল ফাইন্ডার হেডারের মতো একই সার্চ ও বোর্ড ফিল্টার ব্যবহার করে — অথবা যেকোনো লুকের হার্টে ট্যাপ করে এই ভিজিটের জন্য আপনার সেভ করা তালিকায় রাখুন। স্থায়ীভাবে রাখতে Pinterest-এ সেভ করুন।",
+  "Trending Looks":"ট্রেন্ডিং লুক",
+  "Start with three featured outfits from the collection.":"কালেকশনের তিনটি বাছাই করা পোশাক দিয়ে শুরু করুন।",
+  "Why The Timeless Edit":"কেন The Timeless Edit",
+  "A premium edit, built differently.":"একটি প্রিমিয়াম এডিট, অন্যভাবে তৈরি।",
+  "Curated, not cluttered":"বাছাই করা, অগোছালো নয়",
+  "Only 18 timeless looks, chosen one by one. You browse a finished wardrobe edit — not thousands of random listings to dig through.":"মাত্র ১৮টি কালজয়ী লুক, একে একে বাছাই করা। আপনি দেখছেন একটি সম্পূর্ণ ওয়ারডরোব এডিট — হাজার হাজার এলোমেলো লিস্টিং খুঁজতে হবে না।",
+  "Quiet luxury focus":"কোয়ায়েট লাক্সারির উপর জোর",
+  "Every look follows one idea: navy, linen, neutrals, clean tailoring. No loud logos, no trend-chasing — pieces that still look right in ten years.":"প্রতিটি লুক একটাই ধারণা অনুসরণ করে: নেভি, লিনেন, নিউট্রাল রং, পরিষ্কার টেইলরিং। কোনো জোরালো লোগো নেই, ট্রেন্ডের পেছনে ছোটা নেই — এমন পিস যা দশ বছর পরেও ঠিক লাগবে।",
+  "Pinterest-first looks":"Pinterest-প্রথম লুক",
+  "Every look lives on Pinterest @editbytimeless, so you can save it, build boards, and come back to it anytime in your own account.":"প্রতিটি লুক Pinterest-এ @editbytimeless-এ থাকে, তাই আপনি সেভ করতে, বোর্ড বানাতে এবং নিজের অ্যাকাউন্টে যেকোনো সময় ফিরে আসতে পারবেন।",
+  "Owner-curated":"মালিকের নিজের বাছাই",
+  "One owner — Himel — picks every look, writes the styling notes, and approves every seller and ad. A person, not an algorithm.":"একজন মালিক — Himel — প্রতিটি লুক বাছেন, স্টাইলিং নোট লেখেন এবং প্রতিটি বিক্রেতা ও বিজ্ঞাপন অনুমোদন করেন। অ্যালগরিদম নয়, একজন মানুষ।",
+  "Four boards, one wardrobe. Tap a category to filter the looks.":"চারটি বোর্ড, একটি ওয়ারডরোব। লুক ফিল্টার করতে একটি ক্যাটাগরিতে ট্যাপ করুন।",
+  "Just For You":"শুধু আপনার জন্য",
+  "Advertisement — Your Ad Here":"বিজ্ঞাপন — আপনার বিজ্ঞাপন এখানে",
+  "Your brand could be here":"আপনার ব্র্যান্ড এখানে থাকতে পারে",
+  "This is an empty ad banner slot, like the top banners on big shopping sites. No brand is advertising here yet.":"এটি একটি খালি বিজ্ঞাপন ব্যানার স্লট, বড় শপিং সাইটের উপরের ব্যানারের মতো। এখনো কোনো ব্র্যান্ড এখানে বিজ্ঞাপন দিচ্ছে না।",
+  "Run your ad:":"আপনার বিজ্ঞাপন চালান:",
+  "contact Owner Himel via":"মালিক Himel-এর সাথে যোগাযোগ করুন —",
+  "Advertise With Us":"আমাদের সাথে বিজ্ঞাপন দিন",
+  "below or on Pinterest":"নিচে অথবা Pinterest-এ",
+  "Advertise to men who love timeless style":"যারা কালজয়ী স্টাইল ভালোবাসেন, তাদের কাছে বিজ্ঞাপন দিন",
+  "Mid-page banner slot — empty and available.":"পেজের মাঝখানের ব্যানার স্লট — খালি ও পাওয়া যাচ্ছে।",
+  "or Pinterest":"অথবা Pinterest-এ",
+  ". No ad network is connected yet, so no ads are running automatically.":"। এখনো কোনো বিজ্ঞাপন নেটওয়ার্ক যুক্ত হয়নি, তাই কোনো বিজ্ঞাপন নিজে থেকে চলছে না।",
+  "Sponsored Picks":"স্পনসরড পিকস",
+  "Paid placements from brands & sellers — always clearly labeled.":"ব্র্যান্ড ও বিক্রেতাদের পেইড প্লেসমেন্ট — সবসময় স্পষ্টভাবে লেবেল করা।",
+  "Sponsored — Coming Soon":"স্পনসরড — শীঘ্রই আসছে",
+  "Sponsored space available":"স্পনসরড জায়গা খালি আছে",
+  "No sponsored product here yet. Brands can book this card to feature one product. No fake products, prices, or ratings are shown.":"এখনো এখানে কোনো স্পনসরড পণ্য নেই। ব্র্যান্ডগুলো একটি পণ্য ফিচার করতে এই কার্ডটি বুক করতে পারে। কোনো ভুয়া পণ্য, দাম বা রেটিং দেখানো হয় না।",
+  "This slot is ready for a real seller. When a brand books it, its real product, price, and shop link will appear here with a Sponsored label.":"এই স্লটটি একজন আসল বিক্রেতার জন্য তৈরি। কোনো ব্র্যান্ড বুক করলে তার আসল পণ্য, দাম ও দোকানের লিংক এখানে Sponsored লেবেলসহ দেখা যাবে।",
+  "Want this spot? See":"এই জায়গাটি চান? দেখুন",
+  "and message Owner Himel on Pinterest.":"এবং Pinterest-এ মালিক Himel-কে মেসেজ করুন।",
+  "Three simple steps — buying happens on the real shop's page.":"তিনটি সহজ ধাপ — কেনাকাটা হয় আসল দোকানের পেজে।",
+  "Choose a look":"একটি লুক বেছে নিন",
+  "Browse the looks above, use search, or pick a category. Tap any photo to open the full outfit and see every piece in it.":"উপরের লুকগুলো দেখুন, সার্চ ব্যবহার করুন, অথবা একটি ক্যাটাগরি বেছে নিন। যেকোনো ছবিতে ট্যাপ করে পুরো পোশাক ও তার প্রতিটি পিস দেখুন।",
+  "Tap Buy / Shop the Look":"কিনুন / লুকটি কিনুন-এ ট্যাপ করুন",
+  "Every look has a big orange Buy / Shop the Look button. Prices and shop links are coming soon — Owner Himel is adding real links look by look.":"প্রতিটি লুকে একটি বড় কমলা কিনুন / লুকটি কিনুন বোতাম আছে। দাম ও দোকানের লিংক শীঘ্রই আসছে — মালিক Himel একে একে আসল লিংক যোগ করছেন।",
+  "Buy on the shop page":"দোকানের পেজে কিনুন",
+  "When a link goes live, it takes you to the real shop's page, where you pay and place your order there. This page has no cart or checkout of its own.":"লিংক চালু হলে তা আপনাকে আসল দোকানের পেজে নিয়ে যাবে, যেখানে আপনি পেমেন্ট করে অর্ডার দেবেন। এই পেজের নিজের কোনো কার্ট বা চেকআউট নেই।",
+  "Sell on The Timeless Edit":"The Timeless Edit-এ বিক্রি করুন",
+  "For sellers & brands · Owner: Himel":"বিক্রেতা ও ব্র্যান্ডের জন্য · মালিক: Himel",
+  "Want to sell your menswear, footwear, or accessories to men who love timeless style? You can list products here through the owner — there are no seller accounts on this page, and the owner personally approves and adds every product from the private Owner Studio.":"কালজয়ী স্টাইল ভালোবাসেন এমন পুরুষদের কাছে আপনার পুরুষদের পোশাক, জুতা বা অ্যাক্সেসরিজ বিক্রি করতে চান? মালিকের মাধ্যমে এখানে পণ্য তালিকাভুক্ত করতে পারবেন — এই পেজে কোনো বিক্রেতা অ্যাকাউন্ট নেই, এবং মালিক নিজে প্রতিটি পণ্য অনুমোদন করে প্রাইভেট Owner Studio থেকে যোগ করেন।",
+  "Message the owner":"মালিককে মেসেজ করুন",
+  "Contact Owner Himel on Pinterest":"Pinterest-এ মালিক Himel-এর সাথে",
+  "with your brand, product photos, real price, and your shop link.":"আপনার ব্র্যান্ড, পণ্যের ছবি, আসল দাম ও দোকানের লিংকসহ মেসেজ করুন।",
+  "Owner lists it":"মালিক তালিকাভুক্ত করেন",
+  "If your product fits timeless, quiet-luxury style, Himel adds it as a look or a Sponsored Pick from the private Owner Studio.":"আপনার পণ্য কালজয়ী, কোয়ায়েট-লাক্সারি স্টাইলের সাথে মিললে Himel তা প্রাইভেট Owner Studio থেকে একটি লুক বা Sponsored Pick হিসেবে যোগ করেন।",
+  "Shoppers buy from you":"ক্রেতারা আপনার কাছ থেকে কেনেন",
+  "Your product gets a Buy / Shop the Look button linking to your real shop page — shoppers pay and order there, with you.":"আপনার পণ্যে একটি কিনুন / লুকটি কিনুন বোতাম থাকবে যা আপনার আসল দোকানের পেজে লিংক করবে — ক্রেতারা সেখানে, আপনার কাছেই পেমেন্ট করে অর্ডার দেবেন।",
+  "Sell With Us — Message on Pinterest ↗":"আমাদের সাথে বিক্রি করুন — Pinterest-এ মেসেজ করুন ↗",
+  "See Work With Us":"আমাদের সাথে কাজ দেখুন",
+  "Owner: Himel · Seller overview for The Timeless Edit":"মালিক: Himel · The Timeless Edit-এর বিক্রেতা ওভারভিউ",
+  "Total Looks":"মোট লুক",
+  "Boards / Categories":"বোর্ড / ক্যাটাগরি",
+  "Ad Slots":"বিজ্ঞাপন স্লট",
+  "Sponsored Picks · Placeholders":"স্পনসরড পিকস · প্লেসহোল্ডার",
+  "Buy / Shop the Look":"কিনুন / লুকটি কিনুন",
+  "Links Coming Soon":"লিংক শীঘ্রই আসছে",
+  "Every look has a Buy / Shop the Look button, but real shop links are not live yet. Owner Himel will add them look by look — until then every card honestly says “Shop link coming soon / Price coming soon”, and buying will happen on the real shop's page.":"প্রতিটি লুকে কিনুন / লুকটি কিনুন বোতাম আছে, কিন্তু আসল দোকানের লিংক এখনো চালু হয়নি। মালিক Himel একে একে যোগ করবেন — ততক্ষণ প্রতিটি কার্ডে সত্যভাবে লেখা থাকে “শপ লিংক শীঘ্রই আসছে / দাম শীঘ্রই আসছে”, এবং কেনাকাটা হবে আসল দোকানের পেজে।",
+  "Coming Soon":"শীঘ্রই আসছে",
+  "Sellers and brands can list products here: message Owner Himel on Pinterest":"বিক্রেতা ও ব্র্যান্ডরা এখানে পণ্য তালিকাভুক্ত করতে পারেন: Pinterest-এ মালিক Himel-কে মেসেজ করুন",
+  "— approved products are added by the owner from the private Owner Studio. No seller accounts or payouts run on this page.":"— অনুমোদিত পণ্য মালিক প্রাইভেট Owner Studio থেকে যোগ করেন। এই পেজে কোনো বিক্রেতা অ্যাকাউন্ট বা পেআউট চলে না।",
+  "Email Sign-ups":"ইমেইল সাইন-আপ",
+  "The email sign-up form opens when the owner adds a real form link. Pinterest follow is the working way to join right now.":"মালিক আসল ফর্ম লিংক যোগ করলে ইমেইল সাইন-আপ ফর্ম খুলবে। এখন যোগ দেওয়ার কার্যকর উপায় হলো Pinterest ফলো।",
+  "Pinterest Follow":"Pinterest ফলো",
+  "Active":"সক্রিয়",
+  "is live on Pinterest — new looks, boards, and shopping ideas are posted there first.":"Pinterest-এ লাইভ আছে — নতুন লুক, বোর্ড ও কেনাকাটার ধারণা সেখানে সবার আগে পোস্ট হয়।",
+  "Ads":"বিজ্ঞাপন",
+  "Slots Open":"স্লট খোলা আছে",
+  "“Your Ad Here” banner slots and Sponsored Picks are open for booking. Brands book directly with Owner Himel — no ad network is connected yet.":"“আপনার বিজ্ঞাপন এখানে” ব্যানার স্লট ও Sponsored Picks বুকিংয়ের জন্য খোলা আছে। ব্র্যান্ডগুলো সরাসরি মালিক Himel-এর কাছে বুক করে — এখনো কোনো বিজ্ঞাপন নেটওয়ার্ক যুক্ত হয়নি।",
+  "Manage Looks":"লুক পরিচালনা করুন",
+  "Run Ads":"বিজ্ঞাপন চালান",
+  "Sign-ups":"সাইন-আপ",
+  "Pinterest Profile ↗":"Pinterest প্রোফাইল ↗",
+  "Owner note:":"মালিকের নোট:",
+  "This public dashboard shows real counts from this page only — no visitor, sales, or earnings numbers are displayed, because this public page does not track them. Full editing is in your private":"এই পাবলিক ড্যাশবোর্ড শুধু এই পেজের আসল সংখ্যা দেখায় — কোনো ভিজিটর, বিক্রি বা আয়ের সংখ্যা দেখানো হয় না, কারণ এই পাবলিক পেজ সেগুলো ট্র্যাক করে না। সম্পূর্ণ এডিটিং রয়েছে আপনার প্রাইভেট",
+  "in Muse Library.":"Muse Library-তে।",
+  "How Shopping Works Here":"এখানে কেনাকাটা কীভাবে কাজ করে",
+  "Find a look":"একটি লুক খুঁজুন",
+  "Search above or pick a category. Tap any photo to open the full look.":"উপরে সার্চ করুন বা একটি ক্যাটাগরি বেছে নিন। যেকোনো ছবিতে ট্যাপ করে পুরো লুক খুলুন।",
+  "See the pieces":"পিসগুলো দেখুন",
+  "Each look lists every piece — blazer, shirt, trousers, shoes — in simple words, plus a styling note on how to wear it.":"প্রতিটি লুকে প্রতিটি পিসের তালিকা থাকে — ব্লেজার, শার্ট, ট্রাউজার, জুতা — সহজ ভাষায়, সাথে কীভাবে পরবেন তার স্টাইলিং নোট।",
+  "Shop & save":"কিনুন ও সেভ করুন",
+  "Use the big Buy / Shop the Look button inside each look. Shop links are being added piece by piece — and save the Pin on Pinterest so you can find it again.":"প্রতিটি লুকের ভেতরের বড় কিনুন / লুকটি কিনুন বোতাম ব্যবহার করুন। শপ লিংক একে একে যোগ হচ্ছে — এবং Pin-টি Pinterest-এ সেভ করুন যাতে আবার খুঁজে পান।",
+  "Honest note about earning:":"আয় সম্পর্কে সৎ নোট:",
+  "Pinterest views alone do not pay. This site can earn when you buy through a Shop the Look link — the brand may earn a small commission at no extra cost to you. That is called an affiliate link, and we label it clearly on every look.":"শুধু Pinterest ভিউ দিয়ে আয় হয় না। আপনি Shop the Look লিংক দিয়ে কিনলে এই সাইট আয় করতে পারে — ব্র্যান্ড আপনার অতিরিক্ত খরচ ছাড়াই একটি ছোট কমিশন পেতে পারে। একে অ্যাফিলিয়েট লিংক বলে, এবং আমরা প্রতিটি লুকে তা স্পষ্টভাবে লেবেল করি।",
+  "About The Timeless Edit":"The Timeless Edit সম্পর্কে",
+  "The Timeless Edit is a men's style shop and board owned and run by":"The Timeless Edit একটি পুরুষদের স্টাইলের দোকান ও বোর্ড, যার মালিক ও পরিচালক",
+  ", the owner and founder behind":", যিনি এর পেছনের মালিক ও প্রতিষ্ঠাতা",
+  "on Pinterest. Himel curates outfits that do not chase trends — navy blazers, linen suits, knit polos, loafers, and soft neutral colours that always look right.":"Pinterest-এ। Himel এমন পোশাক বাছেন যা ট্রেন্ডের পেছনে ছোটে না — নেভি ব্লেজার, লিনেন স্যুট, নিট পোলো, লোফার এবং হালকা নিউট্রাল রং যা সবসময় ঠিক লাগে।",
+  "No logos shouting. No fast fashion. Just well-cut pieces you can mix, repeat, and wear for years.":"কোনো চিৎকার করা লোগো নেই। কোনো ফাস্ট ফ্যাশন নেই। শুধু ভালো কাটের পিস যা মিশিয়ে, বারবার, বছরের পর বছর পরা যায়।",
+  "Timeless pieces over short trends":"স্বল্পমেয়াদি ট্রেন্ডের চেয়ে কালজয়ী পিস",
+  "Neutral colours that match everything":"নিউট্রাল রং যা সবকিছুর সাথে মেলে",
+  "Elegant looks for work, weekends, and evenings":"কাজ, সাপ্তাহিক ছুটি ও সন্ধ্যার জন্য মার্জিত লুক",
+  "Simple shopping — every look broken into pieces":"সহজ কেনাকাটা — প্রতিটি লুক পিসে পিসে ভাগ করা",
+  "Follow @editbytimeless ↗":"ফলো করুন @editbytimeless ↗",
+  "Work With Us":"আমাদের সাথে কাজ করুন",
+  "The Timeless Edit is owned by its founder,":"The Timeless Edit-এর মালিক এর প্রতিষ্ঠাতা,",
+  ". We work with menswear, tailoring, footwear, and accessories brands that fit quiet luxury and timeless style — and put their products in front of men who are ready to shop the look.":"। আমরা পুরুষদের পোশাক, টেইলরিং, জুতা ও অ্যাক্সেসরিজ ব্র্যান্ডের সাথে কাজ করি যারা কোয়ায়েট লাক্সারি ও কালজয়ী স্টাইলের সাথে মেলে — এবং তাদের পণ্য লুক কিনতে প্রস্তুত পুরুষদের সামনে তুলে ধরি।",
+  "Featured looks and board placements":"ফিচার্ড লুক ও বোর্ড প্লেসমেন্ট",
+  "Shop the Look product features":"লুক কিনুন পণ্য ফিচার",
+  "Pinterest Pin collaborations":"Pinterest Pin সহযোগিতা",
+  "Brand styling edits and seasonal collections":"ব্র্যান্ড স্টাইলিং এডিট ও মৌসুমি কালেকশন",
+  "Start a business conversation":"ব্যবসায়িক আলোচনা শুরু করুন",
+  "The fastest way to reach Himel is a message on Pinterest. Tell us your brand, your product, and what you would like to feature — we reply to serious business inquiries.":"Himel-এর কাছে পৌঁছানোর সবচেয়ে দ্রুত উপায় হলো Pinterest-এ মেসেজ। আপনার ব্র্যান্ড, পণ্য এবং কী ফিচার করতে চান তা জানান — আমরা গুরুতর ব্যবসায়িক জিজ্ঞাসার উত্তর দিই।",
+  "Message on Pinterest ↗":"Pinterest-এ মেসেজ করুন ↗",
+  "See the Looks First":"আগে লুকগুলো দেখুন",
+  "Tip for brands: open any look above to see exactly how a Shop the Look feature appears to shoppers.":"ব্র্যান্ডদের জন্য টিপ: উপরের যেকোনো লুক খুলে দেখুন Shop the Look ফিচার ক্রেতাদের কাছে ঠিক কেমন দেখায়।",
+  "Advertise With Us — Run Your Ad":"আমাদের সাথে বিজ্ঞাপন দিন — আপনার বিজ্ঞাপন চালান",
+  "For brands & sellers · Owner: Himel":"ব্র্যান্ড ও বিক্রেতাদের জন্য · মালিক: Himel",
+  "Like big shopping sites, this shop has ad options for brands and sellers. Every paid placement is clearly labeled":"বড় শপিং সাইটের মতো, এই দোকানে ব্র্যান্ড ও বিক্রেতাদের জন্য বিজ্ঞাপনের সুযোগ আছে। প্রতিটি পেইড প্লেসমেন্ট স্পষ্টভাবে",
+  "or":"অথবা",
+  "so shoppers always know. Ads are booked directly with the owner — there is no automatic ad network on this page yet, and we do not promise sales or earnings; results depend on your product and audience.":"হিসেবে লেবেল করা, যাতে ক্রেতারা সবসময় জানেন। বিজ্ঞাপন সরাসরি মালিকের কাছে বুক করা হয় — এই পেজে এখনো কোনো স্বয়ংক্রিয় বিজ্ঞাপন নেটওয়ার্ক নেই, এবং আমরা বিক্রি বা আয়ের প্রতিশ্রুতি দিই না; ফলাফল আপনার পণ্য ও দর্শকের উপর নির্ভর করে।",
+  "1. Banner Ad":"১. ব্যানার বিজ্ঞাপন",
+  "Your banner in the top or mid-page “Your Ad Here” slot shoppers see while browsing looks. Best for brand awareness.":"ক্রেতারা লুক দেখার সময় উপরের বা মাঝের “আপনার বিজ্ঞাপন এখানে” স্লটে আপনার ব্যানার। ব্র্যান্ড সচেতনতার জন্য সেরা।",
+  "2. Sponsored Pick":"২. স্পনসরড পিক",
+  "Your product featured as a card in Sponsored Picks, labeled Sponsored, with your real price and shop link.":"আপনার পণ্য Sponsored Picks-এ একটি কার্ড হিসেবে ফিচার হবে, Sponsored লেবেলসহ, আপনার আসল দাম ও দোকানের লিংকসহ।",
+  "3. Shop the Look Placement":"৩. লুক কেনার প্লেসমেন্ট",
+  "Your piece placed inside a look’s Shop the Look list — the spot shoppers tap when they are ready to buy that outfit.":"আপনার পিস একটি লুকের Shop the Look তালিকার ভেতরে — যেখানে ক্রেতারা সেই পোশাক কিনতে প্রস্তুত হলে ট্যাপ করেন।",
+  "Price: ask Owner Himel":"দাম: মালিক Himel-কে জিজ্ঞাসা করুন",
+  "How to run an ad:":"কীভাবে বিজ্ঞাপন চালাবেন:",
+  "Message Owner Himel on Pinterest with your brand, product, which ad option you want, and your dates. Only timeless, quiet-luxury menswear, footwear, and accessories that fit this shop will be accepted.":"আপনার ব্র্যান্ড, পণ্য, কোন বিজ্ঞাপন বিকল্প চান এবং তারিখ জানিয়ে Pinterest-এ মালিক Himel-কে মেসেজ করুন। শুধুমাত্র এই দোকানের সাথে মানানসই কালজয়ী, কোয়ায়েট-লাক্সারি পুরুষদের পোশাক, জুতা ও অ্যাক্সেসরিজ গ্রহণ করা হবে।",
+  "Run Your Ad — Message on Pinterest ↗":"আপনার বিজ্ঞাপন চালান — Pinterest-এ মেসেজ করুন ↗",
+  "Join The Timeless Edit":"The Timeless Edit-এ যোগ দিন",
+  "Two ways to join — pick either one.":"যোগ দেওয়ার দুটি উপায় — যেকোনো একটি বেছে নিন।",
+  "We never ask for a password on this website. Choose how you want to stay connected with":"আমরা এই ওয়েবসাইটে কখনো পাসওয়ার্ড চাই না। কীভাবে যুক্ত থাকতে চান, বেছে নিন —",
+  "by Himel:":"Himel-এর সাথে:",
+  "Option A · Available now":"বিকল্প A · এখনই পাওয়া যাচ্ছে",
+  "Follow":"ফলো করুন",
+  "on Pinterest to save every look you love, see new boards first, and shop the looks as links go live. Free — your saves stay in your own Pinterest account.":"Pinterest-এ, পছন্দের প্রতিটি লুক সেভ করতে, নতুন বোর্ড সবার আগে দেখতে এবং লিংক চালু হলে লুক কিনতে। ফ্রি — আপনার সেভ আপনার নিজের Pinterest অ্যাকাউন্টেই থাকে।",
+  "Follow on Pinterest @editbytimeless ↗":"Pinterest-এ ফলো করুন @editbytimeless ↗",
+  "Option B · Coming soon":"বিকল্প B · শীঘ্রই আসছে",
+  "Sign up by email form":"ইমেইল ফর্মে সাইন আপ করুন",
+  "Email sign-up form coming soon — owner will add the form link. When it opens, you will be able to leave your name and email to get new-outfit alerts and help improve the website. No form and no password fields until the real link is added.":"ইমেইল সাইন-আপ ফর্ম শীঘ্রই আসছে — মালিক ফর্মের লিংক যোগ করবেন। খুললে আপনি নাম ও ইমেইল দিয়ে নতুন পোশাকের খবর পেতে এবং ওয়েবসাইট উন্নত করতে সাহায্য করতে পারবেন। আসল লিংক যোগ না হওয়া পর্যন্ত কোনো ফর্ম ও পাসওয়ার্ড ফিল্ড নেই।",
+  "Email Sign-Up Form — Coming Soon":"ইমেইল সাইন-আপ ফর্ম — শীঘ্রই আসছে",
+  "Just browsing?":"শুধু দেখছেন?",
+  "Browse all looks as a guest →":"অতিথি হিসেবে সব লুক দেখুন →",
+  "Tell Himel what works — and what to improve.":"Himel-কে জানান কোনটি কাজ করছে — আর কোনটি উন্নত করা দরকার।",
+  "Share your thoughts about the website and the looks — what you love, what is missing, and what should improve. It helps Himel make The Timeless Edit better.":"ওয়েবসাইট ও লুক সম্পর্কে আপনার মতামত জানান — কী ভালোবাসেন, কী নেই, আর কী উন্নত করা উচিত। এটি Himel-কে The Timeless Edit আরও ভালো করতে সাহায্য করে।",
+  "Your name (optional)":"আপনার নাম (ঐচ্ছিক)",
+  "Rate your visit":"আপনার ভিজিট রেট করুন",
+  "Tap a star to rate":"রেট করতে একটি তারায় ট্যাপ করুন",
+  "Your feedback":"আপনার মতামত",
+  "Send Feedback":"মতামত পাঠান",
+  "Honest note:":"সৎ নোট:",
+  "This page cannot send or save feedback by itself yet — feedback sending opens soon, when Owner Himel adds a real feedback form link. Until then, the working way to share feedback is a message on Pinterest.":"এই পেজ এখনো নিজে থেকে মতামত পাঠাতে বা সেভ করতে পারে না — মালিক Himel আসল মতামত ফর্মের লিংক যোগ করলে মতামত পাঠানো খুলবে। ততক্ষণ মতামত জানানোর কার্যকর উপায় হলো Pinterest-এ মেসেজ।",
+  "Send Feedback via Pinterest ↗":"Pinterest দিয়ে মতামত পাঠান ↗",
+  "Help":"সাহায্য",
+  "Help / Report a Problem":"সাহায্য / সমস্যা জানান",
+  "Need Help? Report a Problem":"সাহায্য দরকার? সমস্যা জানান",
+  "Something broken, wrong, or confusing? Tell the owner.":"কিছু ভাঙা, ভুল বা বিভ্রান্তিকর? মালিককে জানান।",
+  "If a photo does not load, a link looks wrong, or anything on this website is hard to use, please tell Owner Himel so it can be fixed.":"কোনো ছবি লোড না হলে, কোনো লিংক ভুল মনে হলে, অথবা এই ওয়েবসাইটের কিছু ব্যবহার করা কঠিন হলে, অনুগ্রহ করে মালিক Himel-কে জানান যাতে তা ঠিক করা যায়।",
+  "Email · Available now":"ইমেইল · এখনই পাওয়া যাচ্ছে",
+  "Email us":"আমাদের ইমেইল করুন",
+  "Email Owner Himel at":"এই ওয়েবসাইটের যেকোনো সমস্যা সম্পর্কে মালিক Himel-কে ইমেইল করুন —",
+  "about any problem with this website — a photo that does not load, a wrong link, or anything hard to use. Tap the button to open your email app and write to the owner directly.":"। ছবি লোড না হওয়া, ভুল লিংক, বা ব্যবহার করা কঠিন কিছু হলে — বোতামে ট্যাপ করে আপনার ইমেইল অ্যাপ খুলুন এবং সরাসরি মালিককে লিখুন।",
+  "Email Us — Timeless56@email.com ↗":"আমাদের ইমেইল করুন — Timeless56@email.com ↗",
+  "Email:":"ইমেইল:",
+  "Available now":"এখনই পাওয়া যাচ্ছে",
+  "Message on Pinterest":"Pinterest-এ মেসেজ করুন",
+  "For now, the working way to report a problem is a message on Pinterest. Tell Himel what went wrong — which look or page, and what happened — and he will look into it.":"এখন সমস্যা জানানোর কার্যকর উপায় হলো Pinterest-এ মেসেজ। Himel-কে জানান কী ভুল হয়েছে — কোন লুক বা পেজ, আর কী ঘটেছে — তিনি তা দেখবেন।",
+  "Report a Problem on Pinterest ↗":"Pinterest-এ সমস্যা জানান ↗",
+  "Follow The Timeless Edit on Pinterest":"Pinterest-এ The Timeless Edit ফলো করুন",
+  "New timeless outfits, saved boards, and shopping ideas — follow":"নতুন কালজয়ী পোশাক, সেভ করা বোর্ড ও কেনাকাটার ধারণা — ফলো করুন",
+  "so you never miss a look.":"যাতে কোনো লুক মিস না হয়।",
+  "Curating Timeless Men's Style | Old Money Aesthetic & Quiet Luxury":"কালজয়ী পুরুষদের স্টাইল বাছাই | ওল্ড মানি লুক ও কোয়ায়েট লাক্সারি",
+  "· @editbytimeless on Pinterest":"· Pinterest-এ @editbytimeless",
+  "Shop":"কেনাকাটা",
+  "Sell":"বিক্রি",
+  "About":"সম্পর্কে",
+  "Categories":"ক্যাটাগরি",
+  "All Looks":"সব লুক",
+  "Seller Dashboard":"বিক্রেতা ড্যাশবোর্ড",
+  "Advertise With Us — Run an Ad":"আমাদের সাথে বিজ্ঞাপন দিন — বিজ্ঞাপন চালান",
+  "About the Brand":"ব্র্যান্ড সম্পর্কে",
+  "Sign Up / Sign In":"সাইন আপ / সাইন ইন",
+  "Back to Top":"উপরে ফিরুন",
+  "Profile — @editbytimeless ↗":"প্রোফাইল — @editbytimeless ↗",
+  "All Boards on Pinterest ↗":"Pinterest-এ সব বোর্ড ↗",
+  "Affiliate disclosure: Some Shop the Look links may be affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. We only feature pieces that fit timeless, quiet-luxury style. Shop links and prices are being added look by look — where you see “coming soon”, no link or price exists yet.":"অ্যাফিলিয়েট প্রকাশ: কিছু Shop the Look লিংক অ্যাফিলিয়েট লিংক হতে পারে। সেগুলো দিয়ে কিনলে আমরা আপনার অতিরিক্ত খরচ ছাড়াই একটি ছোট কমিশন পেতে পারি। আমরা শুধু কালজয়ী, কোয়ায়েট-লাক্সারি স্টাইলের সাথে মানানসই পিস ফিচার করি। শপ লিংক ও দাম একে একে যোগ হচ্ছে — যেখানে “শীঘ্রই আসছে” দেখছেন, সেখানে এখনো কোনো লিংক বা দাম নেই।",
+  "Price coming soon":"দাম শীঘ্রই আসছে",
+  "Buy / Shop the Look — links coming soon":"কিনুন / লুকটি কিনুন — লিংক শীঘ্রই আসছে",
+  "How to wear it — styling notes":"কীভাবে পরবেন — স্টাইলিং নোট",
+  "The pieces in this outfit":"এই পোশাকের পিসগুলো",
+  "Save This Look on Pinterest ↗":"এই লুক Pinterest-এ সেভ করুন ↗",
+  "Affiliate disclosure: Shop links for this look are being added. When affiliate links are live, we may earn a small commission if you buy through them — at no extra cost to you.":"অ্যাফিলিয়েট প্রকাশ: এই লুকের শপ লিংক যোগ হচ্ছে। অ্যাফিলিয়েট লিংক চালু হলে, সেগুলো দিয়ে কিনলে আমরা আপনার অতিরিক্ত খরচ ছাড়াই একটি ছোট কমিশন পেতে পারি।",
+  "18":"১৮",
+  "4":"৪",
+  "2":"২",
+  "3":"৩",
+  "01":"০১",
+  "02":"০২",
+  "03":"০৩"
+};
+var BN_BOARDS = {
+  "Minimalist Fashion Inspiration":"মিনিমালিস্ট ফ্যাশন অনুপ্রেরণা",
+  "Everyday Elegant Outfits":"প্রতিদিনের মার্জিত পোশাক",
+  "Timeless Outfit Ideas":"কালজয়ী পোশাকের ধারণা",
+  "Fashion":"ফ্যাশন"
+};
+var BN_BOARD_DESC = {
+  "Minimalist Fashion Inspiration":"কম, কিন্তু ভালো। পরিষ্কার পিস, শান্ত রং, অতিরিক্ত কিছু নয়।",
+  "Everyday Elegant Outfits":"মার্জিত লুক যা সত্যিই প্রতিদিন পরা যায়।",
+  "Timeless Outfit Ideas":"ক্লাসিক টেইলরিং ও ওল্ড-মানি স্বাচ্ছন্দ্য যা কখনো পুরনো হয় না।",
+  "Fashion":"কোট, লোফার এবং ফিনিশিং ছোঁয়া যা একটি লুককে উঁচু করে।"
+};
+var STR = {
+  priceSoon:{en:"Price coming soon",bn:"দাম শীঘ্রই আসছে"},
+  buyBtn:{en:"Buy / Shop the Look",bn:"কিনুন / লুকটি কিনুন"},
+  exclusive:{en:"Exclusive Edit",bn:"এক্সক্লুসিভ এডিট"},
+  shopLinkSoon:{en:"Shop link coming soon",bn:"শপ লিংক শীঘ্রই আসছে"},
+  all:{en:"All",bn:"সব"}
+};
+function t(k){ return STR[k][lang]; }
+function bnDigits(s){ return String(s).replace(/[0-9]/g, function(d){ return "০১২৩৪৫৬৭৮৯".charAt(+d); }); }
+function num(n){ return lang==="bn" ? bnDigits(n) : String(n); }
+function boardName(n){ return lang==="bn" && BN_BOARDS[n] ? BN_BOARDS[n] : n; }
+function boardDesc(b){ return lang==="bn" && BN_BOARD_DESC[b.name] ? BN_BOARD_DESC[b.name] : b.desc; }
+function piecesNote(n){ return lang==="bn" ? "এই লুকে "+num(n)+"টি পিস" : n+" pieces in this look"; }
+function looksCount(n){ return lang==="bn" ? num(n)+"টি লুক" : n+" looks"; }
+function piecesHTML(l){
+  return l.pieces.map(function(p){
+    return '<li><span style="color:var(--text);font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;text-align:left">'+esc(p)+'</span><span>'+t("shopLinkSoon")+'</span></li>';
+  }).join("");
+}
+function fbNoteText(){
+  return lang==="bn"
+    ? "আপনার মতামত লেখার জন্য ধন্যবাদ! কিছুই পাঠানো বা সেভ করা হয়নি — এই পেজ এখনো নিজে থেকে মতামত পাঠাতে পারে না। মালিক Himel আসল ফর্ম লিংক যোগ করলে মতামত পাঠানো খুলবে। এখন অনুগ্রহ করে Pinterest-এ মতামত পাঠান: নিচের “Pinterest দিয়ে মতামত পাঠান” বোতামে ট্যাপ করে @editbytimeless-কে সেখানে লিখুন।"
+    : "Thank you for writing your feedback! Nothing was sent or saved — this page cannot send feedback by itself yet. Feedback sending opens soon, when Owner Himel adds a real form link. Please send your feedback now on Pinterest: tap “Send Feedback via Pinterest” below and write it there for @editbytimeless.";
+}
+function translateStatic(l){
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(n){
+      var p = n.parentElement;
+      if(!p) return NodeFilter.FILTER_REJECT;
+      var tag = p.tagName;
+      if(tag==="SCRIPT"||tag==="STYLE"||tag==="INPUT"||tag==="TEXTAREA") return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  var nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  for(var i=0;i<nodes.length;i++){
+    var n = nodes[i];
+    if(l==="bn"){
+      var raw = n.nodeValue, key = raw.trim();
+      if(I18N[key]){
+        if(n.__en === undefined) n.__en = raw;
+        n.nodeValue = raw.replace(key, I18N[key]);
+      }
+    } else if(n.__en !== undefined){
+      n.nodeValue = n.__en;
+    }
+  }
+}
+function setLang(l){
+  lang = l;
+  var bn = (l==="bn");
+  document.documentElement.lang = bn ? "bn" : "en";
+  document.body.classList.toggle("bn", bn);
+  document.title = bn ? "The Timeless Edit — কালজয়ী পুরুষদের স্টাইল ও কোয়ায়েট লাক্সারি" : "The Timeless Edit — Timeless Men's Style & Quiet Luxury";
+  var eBtn = document.getElementById("langEn"), bBtn = document.getElementById("langBn");
+  eBtn.classList.toggle("active", !bn); eBtn.setAttribute("aria-pressed", String(!bn));
+  bBtn.classList.toggle("active", bn); bBtn.setAttribute("aria-pressed", String(bn));
+  document.getElementById("searchInput").placeholder = bn ? "লুক, রং, পিস খুঁজুন — যেমন “লিনেন” বা “ব্লেজার”" : "Search looks, colours, pieces — try “linen” or “blazer”";
+  document.getElementById("fbName").placeholder = bn ? "ঐচ্ছিক — আপনার নাম" : "Optional — your name";
+  document.getElementById("fbMsg").placeholder = bn ? "কী ভালো লেগেছে? কী উন্নত করা উচিত?" : "What did you like? What should we improve?";
+  translateStatic(l);
+  renderFeatured(); renderBoards(); renderPills(); renderLooks(); updateSavedUI();
+  updateRatingLabel();
+  var note = document.getElementById("fbNote");
+  if(!note.hidden) note.textContent = fbNoteText();
+  if(currentLook){
+    var cl = byId(currentLook);
+    document.getElementById("modalBoard").textContent = boardName(cl.board);
+    document.getElementById("modalPieces").innerHTML = piecesHTML(cl);
+  }
+}
+
 function byId(id){ return LOOKS.filter(function(l){return l.id===id;})[0]; }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function savedCount(){ return Object.keys(saved).length; }
@@ -840,15 +1266,15 @@ function savedCount(){ return Object.keys(saved).length; }
 function cardHTML(l){
   var isSaved = !!saved[l.id];
   return '<div class="card">'
-    + (l.featured ? '<span class="goldBadge">Exclusive Edit</span>' : '')
+    + (l.featured ? '<span class="goldBadge">'+t("exclusive")+'</span>' : '')
     + '<button class="heartBtn'+(isSaved?" saved":"")+'" type="button" data-heart="'+l.id+'" aria-pressed="'+isSaved+'" aria-label="'+(isSaved?"Remove ":"Save ")+esc(l.title)+' from your saved list for this visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>'
     + '<button class="cardOpen" type="button" data-open="'+l.id+'" aria-label="Open look: '+esc(l.title)+'">'
     + '<span class="imgWrap"><img src="'+l.image+'" alt="'+esc(l.alt)+'" loading="lazy"></span>'
-    + '<span class="cardBody"><span class="cardBoard">'+esc(l.board)+'</span>'
+    + '<span class="cardBody"><span class="cardBoard">'+esc(boardName(l.board))+'</span>'
     + '<h3>'+esc(l.title)+'</h3>'
-    + '<span class="price">Price coming soon</span>'
-    + '<span class="priceNote">'+l.pieces.length+' pieces in this look</span>'
-    + '<span class="shopBtn">Buy / Shop the Look</span></span></button></div>';
+    + '<span class="price">'+t("priceSoon")+'</span>'
+    + '<span class="priceNote">'+piecesNote(l.pieces.length)+'</span>'
+    + '<span class="shopBtn">'+t("buyBtn")+'</span></span></button></div>';
 }
 function renderFeatured(){
   document.getElementById("featuredGrid").innerHTML = LOOKS.filter(function(l){return l.featured;}).map(cardHTML).join("");
@@ -856,17 +1282,17 @@ function renderFeatured(){
 function renderBoards(){
   document.getElementById("boardGrid").innerHTML = BOARDS.map(function(b){
     var cover = byId(b.cover); var count = LOOKS.filter(function(l){return l.board===b.name;}).length;
-    return '<button class="catCard" type="button" data-board="'+esc(b.name)+'"><img src="'+cover.image+'" alt="'+esc(cover.alt)+'" loading="lazy"><span class="catBody" style="display:block"><h3>'+esc(b.name)+'</h3><p>'+esc(b.desc)+'</p><span class="n">'+count+' looks · Shop now →</span></span></button>';
+    return '<button class="catCard" type="button" data-board="'+esc(b.name)+'"><img src="'+cover.image+'" alt="'+esc(cover.alt)+'" loading="lazy"><span class="catBody" style="display:block"><h3>'+esc(boardName(b.name))+'</h3><p>'+esc(boardDesc(b))+'</p><span class="n">'+looksCount(count)+(lang==="bn" ? ' · এখনই কিনুন →' : ' · Shop now →')+'</span></span></button>';
   }).join("");
   document.getElementById("sideBoards").innerHTML = BOARDS.map(function(b){
     var count = LOOKS.filter(function(l){return l.board===b.name;}).length;
-    return '<button class="sideItem" type="button" data-board="'+esc(b.name)+'">'+esc(b.name)+' <span class="n">'+count+' looks</span></button>';
+    return '<button class="sideItem" type="button" data-board="'+esc(b.name)+'">'+esc(boardName(b.name))+' <span class="n">'+looksCount(count)+'</span></button>';
   }).join("");
 }
 function renderPills(){
   var names = ["All"].concat(BOARDS.map(function(b){return b.name;}));
   document.getElementById("pills").innerHTML = names.map(function(n){
-    return '<button class="pill'+(n===activeBoard?" active":"")+'" type="button" data-pill="'+esc(n)+'" aria-pressed="'+(n===activeBoard)+'">'+esc(n)+'</button>';
+    return '<button class="pill'+(n===activeBoard?" active":"")+'" type="button" data-pill="'+esc(n)+'" aria-pressed="'+(n===activeBoard)+'">'+esc(n==="All" ? t("all") : boardName(n))+'</button>';
   }).join("");
 }
 function renderLooks(){
@@ -877,15 +1303,17 @@ function renderLooks(){
     if(!q) return true;
     return [l.title,l.description,l.board].concat(l.tags).concat(l.pieces).join(" ").toLowerCase().indexOf(q)>-1;
   });
-  document.getElementById("resultCount").textContent = list.length + (list.length===1 ? " look" : " looks") + (activeBoard!=="All" ? " in " + activeBoard : "") + (savedOnly ? " · saved this visit" : "");
+  document.getElementById("resultCount").textContent = lang==="bn"
+    ? num(list.length) + "টি লুক" + (activeBoard!=="All" ? " · " + boardName(activeBoard) : "") + (savedOnly ? " · এই ভিজিটে সেভ করা" : "")
+    : list.length + (list.length===1 ? " look" : " looks") + (activeBoard!=="All" ? " in " + activeBoard : "") + (savedOnly ? " · saved this visit" : "");
   var empty = document.getElementById("emptyState");
   empty.hidden = list.length>0;
   if(savedOnly && savedCount()===0){
-    document.getElementById("emptyTitle").textContent = "No saved looks yet.";
-    document.getElementById("emptyText").textContent = "Tap the heart on any look to keep it here for this visit — or save it on Pinterest to keep it for good.";
+    document.getElementById("emptyTitle").textContent = lang==="bn" ? "এখনো কোনো লুক সেভ করা হয়নি।" : "No saved looks yet.";
+    document.getElementById("emptyText").textContent = lang==="bn" ? "যেকোনো লুকের হার্টে ট্যাপ করে এই ভিজিটের জন্য এখানে রাখুন — অথবা স্থায়ীভাবে রাখতে Pinterest-এ সেভ করুন।" : "Tap the heart on any look to keep it here for this visit — or save it on Pinterest to keep it for good.";
   } else {
-    document.getElementById("emptyTitle").textContent = "No looks found.";
-    document.getElementById("emptyText").textContent = "Try a different word, or tap “All” in the category bar above.";
+    document.getElementById("emptyTitle").textContent = lang==="bn" ? "কোনো লুক পাওয়া যায়নি।" : "No looks found.";
+    document.getElementById("emptyText").textContent = lang==="bn" ? "অন্য শব্দ দিয়ে চেষ্টা করুন, অথবা উপরের ক্যাটাগরি বারে “সব”-এ ট্যাপ করুন।" : "Try a different word, or tap “All” in the category bar above.";
   }
   document.getElementById("productGrid").innerHTML = list.map(cardHTML).join("");
 }
@@ -896,7 +1324,9 @@ function updateSavedUI(){
   badge.classList.toggle("show", n>0);
   document.getElementById("savedBtn").setAttribute("aria-pressed", savedOnly ? "true" : "false");
   if(currentLook){
-    document.getElementById("modalSave").textContent = saved[currentLook] ? "Saved ✓ — Tap to Remove" : "Save This Look — This Visit";
+    document.getElementById("modalSave").textContent = lang==="bn"
+      ? (saved[currentLook] ? "সেভ হয়েছে ✓ — সরাতে ট্যাপ করুন" : "এই লুক সেভ করুন — এই ভিজিটের জন্য")
+      : (saved[currentLook] ? "Saved ✓ — Tap to Remove" : "Save This Look — This Visit");
   }
 }
 function toggleSaved(id){
@@ -909,13 +1339,11 @@ function openLook(id){
   lastFocus = document.activeElement;
   document.getElementById("modalImg").src = l.image;
   document.getElementById("modalImg").alt = l.alt;
-  document.getElementById("modalBoard").textContent = l.board;
+  document.getElementById("modalBoard").textContent = boardName(l.board);
   document.getElementById("modalTitle").textContent = l.title;
   document.getElementById("modalDesc").textContent = l.description;
   document.getElementById("modalTip").textContent = l.tip;
-  document.getElementById("modalPieces").innerHTML = l.pieces.map(function(p){
-    return '<li><span style="color:var(--text);font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;text-align:left">'+esc(p)+'</span><span>Shop link coming soon</span></li>';
-  }).join("");
+  document.getElementById("modalPieces").innerHTML = piecesHTML(l);
   updateSavedUI();
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
@@ -960,6 +1388,38 @@ document.getElementById("searchBtn").addEventListener("click", function(){
 document.getElementById("closeModal").addEventListener("click", closeLook);
 overlay.addEventListener("click", function(e){ if(e.target===overlay) closeLook(); });
 document.addEventListener("keydown", function(e){ if(e.key==="Escape" && overlay.classList.contains("open")) closeLook(); });
+
+/* Language switcher — EN | বাংলা (this visit only) */
+document.getElementById("langEn").addEventListener("click", function(){ setLang("en"); });
+document.getElementById("langBn").addEventListener("click", function(){ setLang("bn"); });
+
+/* Feedback — star rating (in-memory) + honest submit */
+var fbRating = 0;
+function paintStars(){
+  var btns = document.querySelectorAll(".starBtn");
+  for(var i=0;i<btns.length;i++){
+    btns[i].classList.toggle("on", i < fbRating);
+    btns[i].setAttribute("aria-pressed", String(i < fbRating));
+  }
+}
+function updateRatingLabel(){
+  var el = document.getElementById("fbRatingText");
+  if(fbRating===0) el.textContent = lang==="bn" ? "রেট করতে একটি তারায় ট্যাপ করুন" : "Tap a star to rate";
+  else el.textContent = lang==="bn" ? "আপনি "+num(fbRating)+" / ৫ তারা বেছেছেন" : "You picked "+fbRating+" of 5 stars";
+}
+Array.prototype.forEach.call(document.querySelectorAll(".starBtn"), function(b){
+  b.addEventListener("click", function(){
+    fbRating = parseInt(b.getAttribute("data-star"), 10) || 0;
+    paintStars(); updateRatingLabel();
+  });
+});
+document.getElementById("feedbackForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var note = document.getElementById("fbNote");
+  note.hidden = false;
+  note.textContent = fbNoteText();
+  note.scrollIntoView({behavior:"smooth", block:"center"});
+});
 
 renderFeatured(); renderBoards(); renderPills(); renderLooks(); updateSavedUI();
 </script>
