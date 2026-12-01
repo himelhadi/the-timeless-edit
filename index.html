@@ -333,6 +333,28 @@
   .closeBtn{position:sticky;top:0;float:right;margin:10px 10px 0 0;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:20px;line-height:1;z-index:2}
   .modalDisc{font-size:12px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
 
+  /* Cart */
+  .cartBtn{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:38px;background:transparent;color:var(--orange-dark);border:1.5px solid var(--orange);font-size:12.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:6px 8px;cursor:pointer}
+  .cartBtn:hover{background:var(--orange-soft)}
+  .cartBtn.inCart{background:var(--goldSoft);border-color:var(--gold);color:var(--text)}
+  .cartBtn.big{min-height:46px;font-size:14px;margin-top:0}
+  .cartOverlay{position:fixed;inset:0;background:rgba(10,9,8,.72);z-index:70;display:none;justify-content:flex-end}
+  .cartOverlay.open{display:flex}
+  .cartDrawer{background:var(--surface);width:min(420px,94vw);height:100%;overflow:auto;padding:20px;box-shadow:var(--shadow-lg)}
+  .cartHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .cartHead h3{margin:0;font-size:22px}
+  .cartCountLine{color:var(--dim);font-size:13.5px;margin:6px 0 14px}
+  .cartItem{display:flex;gap:12px;border:1px solid var(--line);border-radius:6px;padding:10px;margin-bottom:10px;background:var(--surface2)}
+  .cartItem img{width:56px;height:74px;object-fit:cover;border-radius:4px;flex:0 0 auto}
+  .cartItemBody{flex:1;min-width:0}
+  .cartItemBody b{display:block;font-size:14px;line-height:1.3}
+  .cartItemBody span{display:block;font-size:12px;color:var(--dim)}
+  .cartRemove{align-self:flex-start;background:none;border:1px solid var(--line);border-radius:4px;color:var(--orange-dark);font-weight:700;font-size:12px;padding:6px 9px;cursor:pointer;min-height:34px}
+  .cartEmpty{border:1.5px dashed var(--line);border-radius:6px;padding:22px 16px;text-align:center;color:var(--dim);font-size:14px}
+  .cartNote{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+  .cartActions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .cartActions .btn{flex:1}
+
   /* Language switcher */
   .langSwitch{display:inline-flex;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;overflow:hidden;margin-left:12px;flex:0 0 auto}
   .langBtn{background:transparent;border:0;color:#e8e8ea;font-size:12.5px;font-weight:700;padding:5px 13px;cursor:pointer;min-height:30px}
@@ -428,6 +450,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.9a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
           <span>Buy</span>
         </a>
+        <button class="iconBtn" type="button" id="cartBtn" aria-label="Open your cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.9a2 2 0 0 0 2-1.6L21.5 7H6"/><path d="M12 8v5M9.5 10.5h5" stroke-linecap="round"/></svg>
+          <span>Cart</span>
+          <span class="savedBadge" id="cartBadge">0</span>
+        </button>
       </div>
     </div>
     <nav class="catStrip" aria-label="Shop by board">
@@ -619,7 +646,7 @@
       <div class="steps big">
         <div class="step"><b>01</b><h3>Sign in with Gmail</h3><p>Tap a “Sign in with Gmail” button on this page. Google's sign-in page opens — sign in there with your Gmail account.</p></div>
         <div class="step"><b>02</b><h3>Buy buttons open</h3><p>Come back to this page. The Buy buttons open by themselves for this visit. This page never asks for your password.</p></div>
-        <div class="step"><b>03</b><h3>Tap Buy / Shop the Look</h3><p>Tap Buy on the look you like. Shop links are coming soon — Owner Himel is adding real links. When a link is live, you buy and pay on the real shop's page.</p></div>
+        <div class="step"><b>03</b><h3>Tap Buy / Shop the Look</h3><p>Tap Buy on the look you like — or tap Add to Cart to keep looks in your cart for this visit, then open the Cart at the top of the page to see them together. Shop links are coming soon — Owner Himel is adding real links. When a link is live, you buy and pay on the real shop's page.</p></div>
       </div>
     </section>
 
@@ -940,6 +967,7 @@
         <p id="modalDesc"></p>
         <p class="modalPrice">Price coming soon</p>
         <div id="modalBuy"></div>
+        <div id="modalCart" style="margin-top:10px"></div>
         <div class="tipBox">
           <b>How to wear it — styling notes</b>
           <p id="modalTip"></p>
@@ -953,6 +981,24 @@
         <p class="modalDisc">Affiliate disclosure: Shop links for this look are being added. When affiliate links are live, we may earn a small commission if you buy through them — at no extra cost to you.</p>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="cartOverlay" id="cartOverlay">
+  <div class="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="cartHead">
+      <h3 id="cartTitle">Your Cart</h3>
+      <button class="closeBtn" id="closeCart" type="button" aria-label="Close cart" style="float:none;margin:0">×</button>
+    </div>
+    <p class="cartCountLine" id="cartCountText" aria-live="polite"></p>
+    <div id="cartItems"></div>
+    <p class="cartNote" id="cartNote">Prices coming soon — checkout is not open yet. Your cart is for this visit only: this page saves nothing, so the cart empties when you leave.</p>
+    <div class="cartActions">
+      <button class="btn ghost" type="button" id="clearCartBtn">Clear Cart</button>
+      <button class="btn" type="button" id="checkoutBtn">Checkout</button>
+    </div>
+    <p class="notice" id="checkoutNote" hidden>Checkout opens when Owner Himel adds real shop links. Prices are coming soon, and no payment is taken on this page.</p>
   </div>
 </div>
 
@@ -990,6 +1036,7 @@ var activeBoard = "All";
 var savedOnly = false;
 var signedIn = false;
 var saved = {};
+var cart = {};
 var currentLook = null;
 var overlay = document.getElementById("overlay");
 var lastFocus = null;
@@ -1016,6 +1063,8 @@ var I18N = {
   "Account":"অ্যাকাউন্ট",
   "Saved":"সংরক্ষিত",
   "Buy":"কিনুন",
+  "Cart":"কার্ট",
+  "Tap Buy on the look you like — or tap Add to Cart to keep looks in your cart for this visit, then open the Cart at the top of the page to see them together. Shop links are coming soon — Owner Himel is adding real links. When a link is live, you buy and pay on the real shop's page.":"পছন্দের লুকে Buy-এ ট্যাপ করুন — অথবা এই ভিজিটের জন্য লুকগুলো কার্টে রাখতে Add to Cart-এ ট্যাপ করুন, তারপর পেজের উপরের Cart খুলে সব একসাথে দেখুন। শপ লিংক শীঘ্রই আসছে — মালিক Himel আসল লিংক যোগ করছেন। লিংক চালু হলে আপনি আসল দোকানের পেজে কিনে পেমেন্ট করবেন।",
   "⚡ Flash Picks":"⚡ ফ্ল্যাশ পিকস",
   "Flash Picks":"ফ্ল্যাশ পিকস",
   "Sponsored":"স্পনসরড",
@@ -1321,7 +1370,10 @@ var STR = {
   signPrompt:{en:"Sign in with Gmail to see Buy",bn:"কেনার বোতাম দেখতে Gmail দিয়ে সাইন ইন করুন"},
   signBtn:{en:"Sign in with Gmail",bn:"Gmail দিয়ে সাইন ইন করুন"},
   modalSignText:{en:"Sign in with Gmail to see the Buy button",bn:"কেনার বোতাম দেখতে Gmail দিয়ে সাইন ইন করুন"},
-  modalBuySoon:{en:"Buy / Shop the Look — links coming soon",bn:"কিনুন / লুকটি কিনুন — লিংক শীঘ্রই আসছে"}
+  modalBuySoon:{en:"Buy / Shop the Look — links coming soon",bn:"কিনুন / লুকটি কিনুন — লিংক শীঘ্রই আসছে"},
+  addToCart:{en:"Add to Cart",bn:"কার্টে যোগ করুন"},
+  inCart:{en:"In Cart ✓ — Tap to Remove",bn:"কার্টে আছে ✓ — সরাতে ট্যাপ করুন"},
+  remove:{en:"Remove",bn:"সরান"}
 };
 function t(k){ return STR[k][lang]; }
 function bnDigits(s){ return String(s).replace(/[0-9]/g, function(d){ return "০১২৩৪৫৬৭৮৯".charAt(+d); }); }
@@ -1329,6 +1381,7 @@ function num(n){ return lang==="bn" ? bnDigits(n) : String(n); }
 function boardName(n){ return lang==="bn" && BN_BOARDS[n] ? BN_BOARDS[n] : n; }
 function boardDesc(b){ return lang==="bn" && BN_BOARD_DESC[b.name] ? BN_BOARD_DESC[b.name] : b.desc; }
 function piecesNote(n){ return lang==="bn" ? "এই লুকে "+num(n)+"টি পিস" : n+" pieces in this look"; }
+function cartBtnLabel(id){ return cart[id] ? t("inCart") : t("addToCart"); }
 function looksCount(n){ return lang==="bn" ? num(n)+"টি লুক" : n+" looks"; }
 function piecesHTML(l){
   return l.pieces.map(function(p){
@@ -1378,7 +1431,7 @@ function setLang(l){
   document.getElementById("fbName").placeholder = bn ? "ঐচ্ছিক — আপনার নাম" : "Optional — your name";
   document.getElementById("fbMsg").placeholder = bn ? "কী ভালো লেগেছে? কী উন্নত করা উচিত?" : "What did you like? What should we improve?";
   translateStatic(l);
-  renderFeatured(); renderBoards(); renderPills(); renderLooks(); updateSavedUI(); updateModalBuy();
+  renderFeatured(); renderBoards(); renderPills(); renderLooks(); updateSavedUI(); updateModalBuy(); updateCartUI();
   updateRatingLabel();
   var note = document.getElementById("fbNote");
   if(!note.hidden) note.textContent = fbNoteText();
@@ -1407,6 +1460,7 @@ function cardHTML(l){
     + '<div class="cardAction">'+(signedIn
       ? '<span class="shopBtn">'+t("buyBtn")+'</span>'
       : '<span class="signBox"><span class="signBoxText">'+t("signPrompt")+'</span><a class="signBtn" href="'+GOOGLE_URL+'" target="_blank" rel="noopener" data-signin="1">'+GICON+t("signBtn")+'</a></span>')
+    + '<button class="cartBtn'+(cart[l.id]?" inCart":"")+'" type="button" data-cart="'+l.id+'" aria-pressed="'+(!!cart[l.id])+'" aria-label="'+esc(t("addToCart"))+': '+esc(l.title)+'">'+cartBtnLabel(l.id)+'</button>'
     + '</div></div>';
 }
 function renderFeatured(){
@@ -1469,13 +1523,69 @@ function updateModalBuy(){
     ? '<span class="shopBtn" style="min-height:46px;font-size:14px">'+t("modalBuySoon")+'</span>'
     : '<span class="signBox"><span class="signBoxText">'+t("modalSignText")+'</span><a class="signBtn" href="'+GOOGLE_URL+'" target="_blank" rel="noopener" data-signin="1" style="min-height:46px;font-size:14px">'+GICON+t("signBtn")+'</a></span>';
 }
+/* ===== Cart — this visit only, in memory; nothing is saved ===== */
+var cartOverlay = document.getElementById("cartOverlay");
+function cartCount(){ return Object.keys(cart).length; }
+function toggleCart(id){
+  if(cart[id]){ delete cart[id]; } else { cart[id] = true; }
+  renderFeatured(); renderLooks(); updateCartUI();
+}
+function updateModalCart(){
+  var el = document.getElementById("modalCart");
+  if(!el || !currentLook) return;
+  el.innerHTML = '<button class="cartBtn big'+(cart[currentLook]?" inCart":"")+'" type="button" data-cart="'+currentLook+'" aria-pressed="'+(!!cart[currentLook])+'">'+cartBtnLabel(currentLook)+'</button>';
+}
+function renderCart(){
+  var list = document.getElementById("cartItems");
+  if(!list) return;
+  var ids = Object.keys(cart);
+  document.getElementById("cartTitle").textContent = lang==="bn" ? "আপনার কার্ট" : "Your Cart";
+  document.getElementById("cartCountText").textContent = lang==="bn"
+    ? "মোট লুক: "+num(ids.length)+"টি"
+    : "Total: "+ids.length+(ids.length===1 ? " look" : " looks")+" in your cart";
+  document.getElementById("cartNote").textContent = lang==="bn"
+    ? "দাম শীঘ্রই আসছে — চেকআউট এখনো খোলেনি। আপনার কার্ট শুধু এই ভিজিটের জন্য: এই পেজ কিছুই সেভ করে না, তাই পেজ ছাড়লে কার্ট খালি হয়ে যাবে।"
+    : "Prices coming soon — checkout is not open yet. Your cart is for this visit only: this page saves nothing, so the cart empties when you leave.";
+  document.getElementById("clearCartBtn").textContent = lang==="bn" ? "কার্ট খালি করুন" : "Clear Cart";
+  document.getElementById("checkoutBtn").textContent = lang==="bn" ? "চেকআউট" : "Checkout";
+  document.getElementById("checkoutNote").textContent = lang==="bn"
+    ? "মালিক Himel আসল শপ লিংক যোগ করলে চেকআউট খুলবে। দাম শীঘ্রই আসছে, এবং এই পেজে কোনো পেমেন্ট নেওয়া হয় না।"
+    : "Checkout opens when Owner Himel adds real shop links. Prices are coming soon, and no payment is taken on this page.";
+  if(!ids.length){
+    list.innerHTML = '<div class="cartEmpty">'+(lang==="bn" ? "আপনার কার্ট খালি। যেকোনো লুকে “কার্টে যোগ করুন”-এ ট্যাপ করে এখানে যোগ করুন।" : "Your cart is empty. Tap “Add to Cart” on any look to add it here.")+'</div>';
+    return;
+  }
+  list.innerHTML = ids.map(function(id){
+    var l = byId(id); if(!l) return "";
+    return '<div class="cartItem"><img src="'+l.image+'" alt="'+esc(l.alt)+'">'
+      + '<div class="cartItemBody"><b>'+esc(l.title)+'</b><span>'+esc(boardName(l.board))+'</span><span>'+t("priceSoon")+'</span></div>'
+      + '<button class="cartRemove" type="button" data-remove="'+l.id+'" aria-label="'+esc(t("remove"))+': '+esc(l.title)+'">'+t("remove")+'</button></div>';
+  }).join("");
+}
+function updateCartUI(){
+  var n = cartCount();
+  var badge = document.getElementById("cartBadge");
+  if(badge){ badge.textContent = lang==="bn" ? bnDigits(n) : String(n); badge.classList.toggle("show", n>0); }
+  renderCart();
+  updateModalCart();
+}
+function openCart(){
+  renderCart();
+  cartOverlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+  document.getElementById("closeCart").focus();
+}
+function closeCart(){
+  cartOverlay.classList.remove("open");
+  document.body.style.overflow = "";
+}
 function unlockSignIn(){
   if(signedIn) return;
   signedIn = true;
   var b = document.getElementById("unlockBefore"), a = document.getElementById("unlockAfter");
   if(b) b.hidden = true;
   if(a) a.hidden = false;
-  renderFeatured(); renderLooks(); updateModalBuy();
+  renderFeatured(); renderLooks(); updateModalBuy(); updateCartUI();
 }
 function toggleSaved(id){
   if(saved[id]){ delete saved[id]; } else { saved[id] = true; }
@@ -1493,6 +1603,7 @@ function openLook(id){
   document.getElementById("modalTip").textContent = l.tip;
   document.getElementById("modalPieces").innerHTML = piecesHTML(l);
   updateModalBuy();
+  updateModalCart();
   updateSavedUI();
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
@@ -1513,7 +1624,18 @@ function runSearch(q){
 }
 document.addEventListener("click", function(e){
   var si = e.target.closest("[data-signin]");
-  if(si){ unlockSignIn(); }
+  if(si){
+    /* Gmail fix: the sign-in links are real <a href="https://accounts.google.com/" target="_blank">
+       links. Do NOT unlock synchronously here — unlocking re-renders the grids and hides the
+       unlock panel, which removes the clicked link from the page mid-click and makes some
+       browsers (especially mobile) cancel opening Google's page. Let the link open first,
+       then unlock Buy a moment later. Never preventDefault these links. */
+    setTimeout(unlockSignIn, 120);
+  }
+  var cartBtnEl = e.target.closest("[data-cart]");
+  if(cartBtnEl){ toggleCart(cartBtnEl.getAttribute("data-cart")); return; }
+  var rmBtn = e.target.closest("[data-remove]");
+  if(rmBtn){ delete cart[rmBtn.getAttribute("data-remove")]; renderFeatured(); renderLooks(); updateCartUI(); return; }
   var heart = e.target.closest("[data-heart]");
   if(heart){ toggleSaved(heart.getAttribute("data-heart")); return; }
   var openBtn = e.target.closest("[data-open]");
@@ -1538,7 +1660,23 @@ document.getElementById("searchBtn").addEventListener("click", function(){
 });
 document.getElementById("closeModal").addEventListener("click", closeLook);
 overlay.addEventListener("click", function(e){ if(e.target===overlay) closeLook(); });
-document.addEventListener("keydown", function(e){ if(e.key==="Escape" && overlay.classList.contains("open")) closeLook(); });
+document.getElementById("cartBtn").addEventListener("click", openCart);
+document.getElementById("closeCart").addEventListener("click", closeCart);
+cartOverlay.addEventListener("click", function(e){ if(e.target===cartOverlay) closeCart(); });
+document.getElementById("clearCartBtn").addEventListener("click", function(){
+  cart = {};
+  renderFeatured(); renderLooks(); updateCartUI();
+});
+document.getElementById("checkoutBtn").addEventListener("click", function(){
+  var note = document.getElementById("checkoutNote");
+  note.hidden = false;
+  note.scrollIntoView({behavior:"smooth", block:"center"});
+});
+document.addEventListener("keydown", function(e){
+  if(e.key!=="Escape") return;
+  if(overlay.classList.contains("open")) closeLook();
+  if(cartOverlay.classList.contains("open")) closeCart();
+});
 
 /* Language switcher — EN | বাংলা (this visit only) */
 document.getElementById("langEn").addEventListener("click", function(){ setLang("en"); });
@@ -1572,7 +1710,7 @@ document.getElementById("feedbackForm").addEventListener("submit", function(e){
   note.scrollIntoView({behavior:"smooth", block:"center"});
 });
 
-renderFeatured(); renderBoards(); renderPills(); renderLooks(); updateSavedUI(); updateModalBuy();
+renderFeatured(); renderBoards(); renderPills(); renderLooks(); updateSavedUI(); updateModalBuy(); updateCartUI();
 </script>
 </body>
 </html>
