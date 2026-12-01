@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://himelhadi.github.io/the-timeless-edit/sitemap.xml
