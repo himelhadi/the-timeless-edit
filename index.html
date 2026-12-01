@@ -21,12 +21,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#faf8f3; --surface:#ffffff; --surface2:#f3efe6;
-    --text:#1e1a15; --dim:#6e675c; --line:#e3dccd;
-    --gold:#a07d1c; --goldSoft:#f4ecd7; --goldOn:#ffffff;
-    --ink:#23201b; --inkText:#f7f3ea;
-    --foot:#201d18; --footText:#cfc9bd; --goldText:#e9cd7a;
-    --shadow:0 10px 30px rgba(30,26,21,.10); --shadow-lg:0 22px 48px rgba(30,26,21,.20);
+    --bg:#f6f1e6; --surface:#fdfaf1; --surface2:#efe8d7;
+    --text:#2c2620; --dim:#6f6656; --line:#ddd2ba;
+    --gold:#9a7a22; --goldSoft:#f2ead3; --goldOn:#ffffff;
+    --ink:#33302a; --inkText:#f7f3ea;
+    --foot:#262219; --footText:#cfc9bd; --goldText:#e9cd7a;
+    --shadow:0 8px 24px rgba(44,38,32,.07); --shadow-lg:0 18px 40px rgba(44,38,32,.14);
     --radius:4px;
   }
   @media (prefers-color-scheme: dark){
@@ -42,7 +42,7 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   html,body{overflow-x:clip}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:Jost,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55;font-size:15.5px;font-weight:400}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Jost,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.65;font-size:16.5px;font-weight:400}
   img{display:block;max-width:100%}
   a{color:inherit}
   button,input,textarea{font:inherit}
@@ -50,9 +50,8 @@
   .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
   @media(min-width:700px){.wrap{padding:0 24px}}
 
-  /* ===== Slim elegant header (non-sticky on mobile) ===== */
+  /* ===== Slim elegant header — scrolls away with the page, never sticky or fixed ===== */
   .topbar{position:relative;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
-  @media(min-width:769px){.topbar{position:sticky;top:0}}
   .headerMain{display:flex;align-items:center;gap:18px;padding:14px 0 10px;flex-wrap:wrap}
   .brand{color:var(--text);text-decoration:none;line-height:1.05;flex:0 0 auto;display:flex;align-items:center;gap:11px}
   .brandMark{width:44px;height:44px;flex:0 0 auto}
@@ -113,8 +112,8 @@
   }
 
   /* ===== Editorial hero ===== */
-  .hero{display:grid;gap:22px;margin-top:26px;align-items:center}
-  @media(min-width:920px){.hero{grid-template-columns:1.05fr .95fr;gap:56px;margin-top:44px}}
+  .hero{display:grid;gap:24px;margin-top:32px;align-items:center}
+  @media(min-width:920px){.hero{grid-template-columns:1.05fr .95fr;gap:56px;margin-top:52px}}
   .heroLine{font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
   .hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:46px;line-height:1.04;margin:0 0 14px;font-weight:600}
   @media(min-width:820px){.hero h1{font-size:68px}}
@@ -132,42 +131,30 @@
   @media(max-width:919px){.heroImg{max-height:420px}}
 
   /* Download App band — slim premium strip under the hero */
-  .appBand{margin-top:40px;background:var(--foot);color:#fff;border-radius:var(--radius);padding:18px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .appBand{margin-top:52px;background:var(--foot);color:#fff;border-radius:var(--radius);padding:20px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
   .appBandMark{width:52px;height:52px;flex:0 0 auto}
   .appBandText{flex:1 1 260px;min-width:0}
   .appBandTitle{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:600;line-height:1.2;color:#fff}
   .appBandTitle em{font-style:italic;color:var(--goldText)}
   body.bn .appBandTitle{font-family:"Noto Sans Bengali",Jost,sans-serif;font-size:21px}
-  .appBandBtn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:2px;background:linear-gradient(135deg,#f0d98c,#c9a227 55%,#a07d1c);color:#26221a;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid #c9a227}
-  .appBandBtn:hover{background:linear-gradient(135deg,#f7e5a6,#d9b545 55%,#b08d22);color:#26221a}
+  .appBandBtn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:2px;background:#c9a227;color:#26221a;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid #c9a227}
+  .appBandBtn:hover{background:#b8931f;color:#26221a}
   @media(max-width:560px){.appBand{padding:16px}.appBandTitle{font-size:21px}.appBandBtn{width:100%}}
 
-  /* ===== Quiet values strip (service + why, merged) ===== */
-  .strip{display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;margin-top:40px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  @media(min-width:1024px){.strip{grid-template-columns:repeat(4,1fr)}}
-  .stripItem b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:600;margin-bottom:4px}
-  .stripItem b .k{color:var(--gold);margin-right:7px}
-  .stripItem span{font-size:13.5px;color:var(--dim);line-height:1.5;display:block}
+  /* ===== Sections — one calm, consistent rhythm ===== */
+  .panel{margin-top:72px}
+  .panelHead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:24px}
+  .panelTitle{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;font-weight:600;line-height:1.1}
+  @media(min-width:700px){.panelTitle{font-size:36px}}
+  .panelHead p{margin:0;color:var(--dim);font-size:14.5px}
+  .count{font-weight:600;color:var(--gold);font-size:14.5px;letter-spacing:.04em}
 
-  /* ===== Sections ===== */
-  .panel{margin-top:52px}
-  .panelHead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
-  .panelTitle{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:600;line-height:1.1}
-  @media(min-width:700px){.panelTitle{font-size:34px}}
-  .panelHead p{margin:0;color:var(--dim);font-size:13.5px}
-  .count{font-weight:600;color:var(--gold);font-size:14px;letter-spacing:.04em}
-
-  /* Style Finder */
-  .moodRow{display:flex;flex-wrap:wrap;gap:8px}
-  .moodBtn{min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:14px;font-weight:500;cursor:pointer}
-  .moodBtn:hover{border-color:var(--gold);color:var(--gold)}
-  .finderNote{font-size:13px;color:var(--dim);margin:12px 0 0}
-
-  /* Collections */
-  .catGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  @media(min-width:900px){.catGrid{grid-template-columns:repeat(4,1fr);gap:18px}}
+  /* Shop by Category — three even collection cards */
+  .catGrid{display:grid;grid-template-columns:1fr;gap:20px}
+  @media(min-width:700px){.catGrid{grid-template-columns:repeat(3,1fr);gap:22px}}
   .catCard{background:transparent;border:0;overflow:hidden;padding:0;width:100%;color:var(--text);cursor:pointer;text-align:left}
-  .catCard img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius);transition:transform .5s ease}
+  .catCard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius);transition:transform .5s ease}
+  @media(min-width:700px){.catCard img{aspect-ratio:3/4}}
   .catCard:hover img{transform:scale(1.03)}
   .catBody{padding:12px 2px 0;display:block}
   .catBody h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;font-weight:600;margin:0 0 3px;line-height:1.2}
@@ -175,8 +162,8 @@
   .catBody .n{display:inline-block;margin-top:7px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 
   /* Looks grid — editorial product cards */
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 12px}
-  @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:24px 16px}}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 14px}
+  @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:32px 20px}}
   @media(min-width:1100px){.grid{grid-template-columns:repeat(4,1fr)}}
   .card{position:relative;display:flex;flex-direction:column}
   .cardOpen{background:none;border:0;padding:0;margin:0;text-align:left;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;width:100%}
@@ -186,8 +173,8 @@
   @media (prefers-reduced-motion: reduce){.card .imgWrap img,.catCard img{transition:none}.card:hover .imgWrap img,.catCard:hover img{transform:none}}
   .cardBody{padding:11px 2px 0;display:flex;flex-direction:column;gap:4px;width:100%}
   .cardBoard{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-  .cardBody h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:600;line-height:1.25;margin:0}
-  .priceNote{font-size:12.5px;color:var(--dim)}
+  .cardBody h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;font-weight:600;line-height:1.3;margin:0}
+  .priceNote{font-size:13px;color:var(--dim)}
   .cardAction{padding:10px 2px 0;margin-top:auto}
   .shopBtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;background:var(--ink);color:var(--inkText);border:1px solid var(--ink);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;padding:6px 8px;text-align:center;cursor:pointer}
   .shopBtn:hover{background:var(--gold);border-color:var(--gold);color:var(--goldOn)}
@@ -240,8 +227,9 @@
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 
   /* Join */
-  .joinGrid{display:grid;gap:12px;margin-top:18px}
+  .joinGrid{display:grid;gap:14px;margin-top:20px}
   @media(min-width:700px){.joinGrid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:700px){.joinGrid.two{grid-template-columns:repeat(2,1fr)}}
   .joinCard{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
   .joinCard .optTag{display:inline-block;align-self:flex-start;background:var(--ink);color:var(--inkText);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:2px;margin-bottom:12px}
   .joinCard h3{margin:0 0 6px;font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;font-weight:600;line-height:1.25}
@@ -257,13 +245,8 @@
   .bizCard .priceTag{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;color:var(--gold);background:var(--goldSoft);padding:4px 9px;border-radius:999px;align-self:flex-start}
   .bizCard .btn{margin-top:14px;width:100%}
 
-  /* Follow band */
-  .followBand{margin-top:52px;border-radius:var(--radius);background:var(--foot);color:#fff;padding:34px 20px;text-align:center}
-  .followBand h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;font-weight:600;margin:0 0 6px}
-  .followBand p{margin:0 auto;color:var(--footText);max-width:52ch;font-size:15px}
-
   /* Footer */
-  footer{background:var(--foot);color:var(--footText);margin-top:52px}
+  footer{background:var(--foot);color:var(--footText);margin-top:72px}
   .footMain{padding:34px 0 8px;display:grid;gap:22px;grid-template-columns:1fr 1fr}
   @media(min-width:700px){.footMain{grid-template-columns:repeat(3,1fr)}}
   @media(min-width:1024px){.footMain{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr}}
@@ -329,15 +312,14 @@
   .fbRatingText{font-size:12.5px;color:var(--dim);margin:4px 0 0}
   .fbNote{margin-top:0}
 
-  /* Looks toolbar (Style Finder moods, merged) + board landing header */
-  .looksToolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 18px}
-  .looksToolbar .tl{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-right:2px}
+  /* Board landing header (shown when arriving from a board link) */
   .boardLanding{border:1px solid var(--line);background:var(--surface2);border-radius:var(--radius);padding:16px 18px;margin-bottom:20px}
   .boardLanding[hidden]{display:none}
-  .catSection{margin-top:44px}
+  .catSection{margin-top:56px}
+  #sec-Men{margin-top:12px}
   .catSection[hidden]{display:none}
   .catSection .panelHead{margin-bottom:8px}
-  .catIntro{color:var(--dim);font-size:14.5px;margin:0 0 18px;max-width:62ch}
+  .catIntro{color:var(--dim);font-size:15.5px;margin:0 0 20px;max-width:62ch}
   .boardLanding h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600;margin:0 0 4px;line-height:1.15}
   .boardLanding p{margin:0;color:var(--dim);font-size:14.5px;max-width:62ch}
 
@@ -408,10 +390,6 @@
         <span class="catRowLabel" id="catRowLabel">Shop for:</span>
         <span id="catPills" role="group" aria-label="Filter by who it is for" style="display:contents"></span>
       </div>
-      <div class="pills">
-        <span id="pills" role="group" aria-label="Filter by board" style="display:contents"></span>
-        <a class="pill navLink" href="#business">For Business</a>
-      </div>
     </nav>
   </div>
 </header>
@@ -427,8 +405,6 @@
         <p>A curated quiet-luxury edit — not a crowded marketplace. Browse 30 hand-picked outfits for men, women, and children of all ages, open any look to see every piece plus styling notes, and shop the look.</p>
         <div class="heroActions">
           <a class="heroBtn" href="#looks">Shop All Looks</a>
-          <a class="heroBtn ghost" href="#looks" data-catlink="Women">Shop Women</a>
-          <a class="heroBtn ghost" href="#looks" data-catlink="Kids">Shop Kids</a>
           <a class="heroBtn ghost" href="https://www.pinterest.com/editbytimeless/" target="_blank" rel="noopener">Follow on Pinterest ↗</a>
         </div>
         <p class="heroMeta">30 looks · Men · Women · Kids · Owner: Himel</p>
@@ -451,28 +427,16 @@
     <section class="panel" id="boards" aria-label="Categories">
       <div class="panelHead">
         <h2 class="panelTitle">Shop by Category</h2>
-        <p>Men, women &amp; kids — six boards, one family wardrobe. Tap a category to filter the looks.</p>
+        <p>Three collections — one family wardrobe. Tap a collection to see its looks.</p>
       </div>
       <div class="catGrid" id="boardGrid"></div>
     </section>
 
     <!-- ===== LOOKS — separate sections per collection ===== -->
     <section class="panel" id="looks" aria-label="All looks">
-      <div class="looksToolbar" aria-label="Shop by mood">
-        <span class="tl">Shop by mood</span>
-        <div class="moodRow">
-          <button class="moodBtn" type="button" data-q="linen">Summer &amp; Linen</button>
-          <button class="moodBtn" type="button" data-q="blazer">Classic Blazer</button>
-          <button class="moodBtn" type="button" data-q="neutral">Minimal Neutrals</button>
-          <button class="moodBtn" type="button" data-q="oxford">Office Ready</button>
-          <button class="moodBtn" type="button" data-q="turtleneck">Evening Look</button>
-          <button class="moodBtn" type="button" data-q="sea">By the Sea</button>
-          <button class="moodBtn" type="button" data-q="coat">Coats &amp; Layers</button>
-          <button class="moodBtn" type="button" data-q="loafers">Loafers</button>
-          <button class="moodBtn" type="button" data-q="women">Women's Elegant</button>
-          <button class="moodBtn" type="button" data-q="dress">Dresses</button>
-          <button class="moodBtn" type="button" data-q="kids">Kids' Classics</button>
-        </div>
+      <div class="panelHead">
+        <h2 class="panelTitle">Shop the Looks</h2>
+        <p>All 30 looks, in three collections below.</p>
       </div>
       <div class="boardLanding" id="boardLanding" hidden>
         <h3 id="boardLandingTitle"></h3>
@@ -532,8 +496,7 @@
         <p>Owner: Himel</p>
       </div>
       <p class="dim" style="max-width:72ch;margin:0 0 10px;font-size:15.5px">The Timeless Edit is a style shop and board for the whole family, owned and run by <strong style="color:var(--text)">Himel</strong>, the owner and founder behind <strong style="color:var(--text)">@editbytimeless</strong> on Pinterest. Himel curates outfits that do not chase trends — navy blazers and linen suits for men, elegant dresses and classic coats for women, and timeless, comfortable outfits for children of all ages.</p>
-      <p class="dim" style="max-width:72ch;margin:0 0 10px;font-size:15.5px">No logos shouting. No fast fashion. Just well-cut pieces you can mix, repeat, and wear for years.</p>
-      <p class="dim" style="max-width:72ch;margin:0;font-size:15.5px">Commercial purpose: The Timeless Edit is a commercial website operated by Owner Himel for business purposes. It offers curated style shopping inspiration for men, women &amp; kids, Shop the Look affiliate links (coming soon until the owner adds real links), advertising through Advertise With Us, and selling partnerships through Sell With Us.</p>
+      <p class="dim" style="max-width:72ch;margin:0;font-size:15.5px">No logos shouting. No fast fashion. Just well-cut pieces you can mix, repeat, and wear for years.</p>
       <ul class="checklist">
         <li>Timeless pieces over short trends</li>
         <li>Neutral colours that match everything</li>
@@ -635,7 +598,7 @@
         <li><span class="n">2</span><span>Your email app opens. The address Timeless56@email.com is already filled in.</span></li>
         <li><span class="n">3</span><span>Write your problem and send the email. Himel reads it and fixes it.</span></li>
       </ol>
-      <div class="joinGrid">
+      <div class="joinGrid two">
         <div class="joinCard">
           <span class="optTag">Email · Available now</span>
           <h3>Email us</h3>
@@ -1197,6 +1160,9 @@ var I18N = {
   "Tap the button to open Google's own sign-in page. This website never asks for or saves your password. Signing in is optional — it is not needed to buy.":"বোতামে ট্যাপ করলে Google-এর নিজের সাইন-ইন পেজ খুলবে। এই ওয়েবসাইট কখনো আপনার পাসওয়ার্ড চায় না বা সেভ করে না। সাইন ইন করা ঐচ্ছিক — কিনতে এটি লাগবে না।",
   "on Pinterest to see new looks first and save looks in your own account. Optional — Buy is open for everyone, with or without following.":"Pinterest-এ — নতুন লুক সবার আগে দেখতে এবং নিজের অ্যাকাউন্টে লুক সেভ করতে। ঐচ্ছিক — Buy সবার জন্য খোলা, ফলো করুন বা না করুন।",
   "Shop by mood":"মুড অনুযায়ী বেছে নিন",
+  "Three collections — one family wardrobe. Tap a collection to see its looks.":"তিনটি কালেকশন — একটি পারিবারিক ওয়ারডরোব। একটি কালেকশনে ট্যাপ করে তার লুকগুলো দেখুন।",
+  "Shop the Looks":"লুকগুলো কিনুন",
+  "All 30 looks, in three collections below.":"সব ৩০টি লুক, নিচে তিনটি কালেকশনে।",
   "← All Looks":"← সব লুক",
   "Owner: Himel":"মালিক: Himel",
   "Shop the Look — the pieces in this outfit":"Shop the Look — এই পোশাকের পিসগুলো",
@@ -1356,14 +1322,23 @@ function cardHTML(l){
     + '</div></div>';
 }
 function renderBoards(){
-  document.getElementById("boardGrid").innerHTML = BOARDS.map(function(b){
-    var cover = byId(b.cover); var count = LOOKS.filter(function(l){return l.board===b.name;}).length;
-    return '<button class="catCard" type="button" data-board="'+esc(b.name)+'"><img src="'+cover.image+'" alt="'+esc(cover.alt)+'" loading="lazy"><span class="catBody" style="display:block"><h3>'+esc(boardName(b.name))+'</h3><p>'+esc(boardDesc(b))+'</p><span class="n">'+looksCount(count)+(lang==="bn" ? ' · এখনই কিনুন →' : ' · Shop now →')+'</span></span></button>';
+  /* Shop by Category — three even collection cards: Men, Women, Kids. */
+  var covers = { Men:"look-01", Women:"look-19", Kids:"look-25" };
+  var titles = { Men:["Men's Collection","পুরুষদের কালেকশন"], Women:["Women's Collection","মহিলাদের কালেকশন"], Kids:["Kids' Collection","শিশুদের কালেকশন"] };
+  document.getElementById("boardGrid").innerHTML = ["Men","Women","Kids"].map(function(c){
+    var cover = byId(covers[c]);
+    var count = LOOKS.filter(function(l){ return catOf(l)===c; }).length;
+    var title = lang==="bn" ? titles[c][1] : titles[c][0];
+    return '<button class="catCard" type="button" data-catlink="'+c+'" aria-label="'+esc(title)+'"><img src="'+cover.image+'" alt="'+esc(cover.alt)+'" loading="lazy"><span class="catBody" style="display:block"><h3>'+esc(title)+'</h3><p>'+esc(catLandingDesc(c))+'</p><span class="n">'+looksCount(count)+(lang==="bn" ? ' · এখনই দেখুন →' : ' · Shop now →')+'</span></span></button>';
   }).join("");
 }
 function renderPills(){
+  /* Board filter pills were removed from the header for a cleaner layout;
+     boards still open via #board- deep links. Guard keeps this a safe no-op. */
+  var host = document.getElementById("pills");
+  if(!host) return;
   var names = ["All"].concat(BOARDS.map(function(b){return b.name;}));
-  document.getElementById("pills").innerHTML = names.map(function(n){
+  host.innerHTML = names.map(function(n){
     return '<button class="pill'+(n===activeBoard?" active":"")+'" type="button" data-pill="'+esc(n)+'" aria-pressed="'+(n===activeBoard)+'">'+esc(n==="All" ? t("all") : boardName(n))+'</button>';
   }).join("");
 }
