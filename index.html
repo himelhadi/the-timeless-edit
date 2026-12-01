@@ -50,50 +50,58 @@
   .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
   @media(min-width:700px){.wrap{padding:0 24px}}
 
-  /* ===== Slim elegant header — scrolls away with the page, never sticky or fixed ===== */
+  /* ===== Premium app bar — Amazon-style layout, TE branding; scrolls away with the page, never sticky or fixed ===== */
   .topbar{position:relative;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
-  .headerMain{display:flex;align-items:center;gap:18px;padding:14px 0 10px;flex-wrap:wrap}
+  .headerMain{display:flex;align-items:center;gap:20px;padding:16px 0 10px;flex-wrap:wrap}
   .brand{color:var(--text);text-decoration:none;line-height:1.05;flex:0 0 auto;display:flex;align-items:center;gap:11px}
   .brandMark{width:44px;height:44px;flex:0 0 auto}
   .brandWords{display:flex;flex-direction:column;justify-content:center}
   .brand b{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600;letter-spacing:.01em;display:block;white-space:nowrap}
   .brand .brandTag{font-size:11px;font-weight:500;color:var(--dim);letter-spacing:.05em}
-  .mainNav{display:flex;gap:4px;flex-wrap:wrap;margin-left:8px}
-  .mainNav a{text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text);padding:8px 10px;border-bottom:2px solid transparent}
-  .mainNav a:hover{color:var(--gold);border-bottom-color:var(--gold)}
-  .headIcons{flex:0 0 auto;display:flex;gap:2px;margin-left:auto;align-items:center}
-  .iconBtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--text);text-decoration:none;font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:4px;background:none;border:0;cursor:pointer;min-width:52px}
-  .iconBtn:hover{color:var(--gold)}
+  .headIcons{flex:0 0 auto;display:flex;gap:10px;margin-left:auto;align-items:stretch}
+  .iconBtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--text);text-decoration:none;font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:8px 10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(44,38,32,.06);cursor:pointer;min-width:62px;min-height:54px}
+  .iconBtn:hover{color:var(--gold);border-color:var(--gold);box-shadow:0 4px 14px rgba(44,38,32,.1)}
+  .iconBtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .iconBtn[aria-pressed="true"]{background:var(--goldSoft);border-color:var(--gold);color:var(--gold)}
   .iconBtn svg{width:23px;height:23px}
-  .savedBadge{position:absolute;top:0;right:6px;background:var(--gold);color:var(--goldOn);font-size:10px;font-weight:700;min-width:17px;height:17px;border-radius:999px;display:none;align-items:center;justify-content:center;padding:0 4px}
+  .savedBadge{position:absolute;top:-7px;right:-7px;background:#26221a;color:#e9cd7a;font-size:10px;font-weight:700;min-width:19px;height:19px;border-radius:999px;border:2px solid var(--bg);display:none;align-items:center;justify-content:center;padding:0 4px}
   .savedBadge.show{display:inline-flex}
-  .langSwitch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-right:8px;flex:0 0 auto}
+  .langSwitch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:6px;flex:0 0 auto;background:var(--surface)}
   .langBtn{background:transparent;border:0;color:var(--dim);font-size:12.5px;font-weight:600;padding:5px 12px;cursor:pointer;min-height:30px}
   .langBtn.active{background:var(--ink);color:var(--inkText)}
+  @media(max-width:860px){
+    .headerMain{gap:12px;padding:12px 0 8px}
+    .searchWrap{order:3;flex-basis:100%}
+  }
   @media(max-width:760px){
-    .brand b{font-size:21px}
+    .brand b{font-size:19px}
     .brandMark{width:36px;height:36px}
-    .headerMain{gap:10px;padding:10px 0 6px}
-    .mainNav{order:3;flex-basis:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-    .mainNav::-webkit-scrollbar{display:none}
-    .mainNav a{white-space:nowrap;padding:6px 8px}
-    .iconBtn{min-width:44px;padding:4px;font-size:9.5px}
+    .brand .brandTag{display:none}
+    .headIcons{gap:8px}
+    .iconBtn{min-width:50px;min-height:48px;padding:6px 6px;font-size:9.5px;border-radius:10px}
     .iconBtn svg{width:20px;height:20px}
-    .langSwitch{margin-right:2px}
     .langBtn{padding:4px 9px}
   }
-  /* Search row — quiet underline style */
-  .searchRow{padding:2px 0 4px}
-  .searchbar{display:flex;align-items:center;border-bottom:1.5px solid var(--ink);width:100%}
-  .searchbar input{flex:1;border:0;outline:none;padding:10px 2px;color:var(--text);font-size:16px;min-width:0;background:transparent}
+  /* Search — big rounded premium bar with icon inside and a gold Search button */
+  .searchWrap{flex:1 1 300px;min-width:0}
+  .searchbar{display:flex;align-items:stretch;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;overflow:hidden;box-shadow:var(--shadow)}
+  .searchbar:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px var(--goldSoft)}
+  .searchIco{display:flex;align-items:center;padding:0 2px 0 16px;color:var(--dim);flex:0 0 auto}
+  .searchIco svg{width:19px;height:19px}
+  .searchbar input{flex:1;border:0;outline:none;padding:12px 8px;color:var(--text);font-size:15.5px;min-width:0;background:transparent}
   .searchbar input::placeholder{color:var(--dim)}
-  .searchBtn{flex:0 0 auto;border:0;background:none;color:var(--text);padding:10px 4px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;cursor:pointer;min-height:44px}
-  .searchBtn:hover{color:var(--gold)}
-  .searchHint{font-size:12.5px;color:var(--dim);padding:6px 2px 0}
+  .searchBtn{flex:0 0 auto;border:0;background:var(--gold);color:var(--goldOn);padding:0 22px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12.5px;cursor:pointer;min-height:46px}
+  .searchBtn:hover{background:var(--ink);color:var(--inkText)}
+  .searchHint{font-size:12.5px;color:var(--dim);padding:6px 14px 0}
+  @media(max-width:560px){.searchHint{display:none}}
   .hintBtn{background:none;border:0;color:var(--text);cursor:pointer;font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:2px 3px}
   .hintBtn:hover{color:var(--gold)}
-  /* Category strip — editorial text links */
-  .catStrip{padding:8px 0 12px}
+  /* Utility strip — Shop for pills + quick links, Amazon-style secondary nav */
+  .utilityStrip{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;border-top:1px solid var(--line);padding:8px 0 10px}
+  .utilLinks{display:flex;align-items:center;gap:2px;margin-left:auto;flex-wrap:wrap}
+  .utilLink{text-decoration:none;font-size:13.5px;font-weight:500;color:var(--text);padding:7px 10px;border-radius:8px;white-space:nowrap}
+  .utilLink:hover{color:var(--gold);background:var(--goldSoft)}
+  .utilLink.strong{color:var(--gold);font-weight:700}
   .pills{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
   .pill{min-height:38px;padding:7px 12px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--dim);font-size:13.5px;font-weight:500;letter-spacing:.03em;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
   .pill:hover{color:var(--gold)}
@@ -105,7 +113,8 @@
   .pill.catPill:hover{border-color:var(--gold);color:var(--gold)}
   .pill.catPill.active{background:var(--ink);color:var(--inkText);border-color:var(--ink)}
   @media(max-width:768px){
-    .catStrip{padding:4px 0 8px}
+    .utilityStrip{padding:6px 0 8px}
+    .utilLinks{margin-left:0}
     .pills{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
     .pills::-webkit-scrollbar{display:none}
     .pill{flex:0 0 auto;white-space:nowrap;min-height:36px;padding:6px 10px;font-size:13px}
@@ -347,48 +356,51 @@
         <svg class="brandMark" viewBox="0 0 120 120" role="img" aria-label="The Timeless Edit logo — gold TE monogram"><defs><linearGradient id="lgHead" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d98c"/><stop offset=".5" stop-color="#c9a227"/><stop offset="1" stop-color="#8f6b14"/></linearGradient></defs><rect x="3" y="3" width="114" height="114" rx="22" fill="#26221a"/><rect x="3" y="3" width="114" height="114" rx="22" fill="none" stroke="url(#lgHead)" stroke-width="3"/><rect x="10.5" y="10.5" width="99" height="99" rx="16" fill="none" stroke="#e9cd7a" stroke-opacity=".45"/><text x="61" y="67" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-size="42" font-weight="700" letter-spacing="3" fill="url(#lgHead)">TE</text><line x1="34" y1="83" x2="51" y2="83" stroke="#e9cd7a" stroke-opacity=".7"/><path d="M60 78l5 5-5 5-5-5Z" fill="url(#lgHead)"/><line x1="69" y1="83" x2="86" y2="83" stroke="#e9cd7a" stroke-opacity=".7"/></svg>
         <span class="brandWords"><b>The Timeless Edit</b><span class="brandTag">@editbytimeless · Style for Men, Women &amp; Kids</span></span>
       </a>
-      <nav class="mainNav" aria-label="Main">
-        <a href="#looks" data-catlink="Men">Men</a>
-        <a href="#looks" data-catlink="Women">Women</a>
-        <a href="#looks" data-catlink="Kids">Kids</a>
-        <a href="#boards">Collections</a>
-        <a href="#about">About</a>
-        <a href="#help">Help</a>
-      </nav>
-      <div class="headIcons">
-        <div class="langSwitch" role="group" aria-label="Language">
-          <button class="langBtn active" type="button" id="langEn" aria-pressed="true">EN</button>
-          <button class="langBtn" type="button" id="langBn" aria-pressed="false">বাংলা</button>
+      <div class="searchWrap">
+        <label class="searchbar">
+          <span class="searchIco" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+          <input id="searchInput" type="search" placeholder="Search timeless looks…" aria-label="Search looks">
+          <button class="searchBtn" type="button" id="searchBtn">Search</button>
+        </label>
+        <div class="searchHint">Popular:
+          <button class="hintBtn" type="button" data-q="linen">Linen</button>·
+          <button class="hintBtn" type="button" data-q="blazer">Blazer</button>·
+          <button class="hintBtn" type="button" data-q="loafers">Loafers</button>·
+          <button class="hintBtn" type="button" data-q="neutral">Neutrals</button>·
+          <button class="hintBtn" type="button" data-q="summer">Summer</button>
         </div>
+      </div>
+      <div class="headIcons">
+        <a class="iconBtn" href="#join" aria-label="Account — sign in and join options">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg>
+          <span>Account</span>
+        </a>
         <button class="iconBtn" type="button" id="savedBtn" aria-pressed="false" aria-label="Show looks you saved on this page">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
           <span>Saved</span>
           <span class="savedBadge" id="savedBadge">0</span>
         </button>
         <button class="iconBtn" type="button" id="cartBtn" aria-label="Open your cart">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.9a2 2 0 0 0 2-1.6L21.5 7H6"/><path d="M12 8v5M9.5 10.5h5" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.9a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
           <span>Cart</span>
           <span class="savedBadge" id="cartBadge">0</span>
         </button>
       </div>
     </div>
-    <div class="searchRow">
-      <label class="searchbar">
-        <input id="searchInput" type="search" placeholder="Search looks, colours, pieces — try “linen” or “blazer”" aria-label="Search looks">
-        <button class="searchBtn" type="button" id="searchBtn">Search</button>
-      </label>
-      <div class="searchHint">Popular:
-        <button class="hintBtn" type="button" data-q="linen">Linen</button>·
-        <button class="hintBtn" type="button" data-q="blazer">Blazer</button>·
-        <button class="hintBtn" type="button" data-q="loafers">Loafers</button>·
-        <button class="hintBtn" type="button" data-q="neutral">Neutrals</button>·
-        <button class="hintBtn" type="button" data-q="summer">Summer</button>
-      </div>
-    </div>
-    <nav class="catStrip" aria-label="Shop by category">
+    <nav class="utilityStrip" aria-label="Shop and quick links">
       <div class="pills catPillsRow">
         <span class="catRowLabel" id="catRowLabel">Shop for:</span>
         <span id="catPills" role="group" aria-label="Filter by who it is for" style="display:contents"></span>
+      </div>
+      <div class="utilLinks">
+        <a class="utilLink strong" href="#looks">Today's Picks</a>
+        <a class="utilLink" href="#boards">Collections</a>
+        <a class="utilLink" href="#sell">Sell With Us</a>
+        <a class="utilLink" href="#help">Help</a>
+        <div class="langSwitch" role="group" aria-label="Language">
+          <button class="langBtn active" type="button" id="langEn" aria-pressed="true">EN</button>
+          <button class="langBtn" type="button" id="langBn" aria-pressed="false">বাংলা</button>
+        </div>
       </div>
     </nav>
   </div>
@@ -1017,6 +1029,7 @@ var I18N = {
   "This page cannot send or save feedback by itself yet — feedback sending opens soon, when Owner Himel adds a real feedback form link. Until then, the working way to share feedback is a message on Pinterest.":"এই পেজ এখনো নিজে থেকে মতামত পাঠাতে বা সেভ করতে পারে না — মালিক Himel আসল মতামত ফর্মের লিংক যোগ করলে মতামত পাঠানো খুলবে। ততক্ষণ মতামত জানানোর কার্যকর উপায় হলো Pinterest-এ মেসেজ।",
   "Send Feedback via Pinterest ↗":"Pinterest দিয়ে মতামত পাঠান ↗",
   "Help":"সাহায্য",
+  "Today's Picks":"আজকের পছন্দ",
   "Help / Report a Problem":"সাহায্য / সমস্যা জানান",
   "Need Help? Report a Problem":"সাহায্য দরকার? সমস্যা জানান",
   "Something broken, wrong, or confusing? Tell the owner.":"কিছু ভাঙা, ভুল বা বিভ্রান্তিকর? মালিককে জানান।",
@@ -1249,7 +1262,7 @@ function setLang(l){
   var eBtn = document.getElementById("langEn"), bBtn = document.getElementById("langBn");
   eBtn.classList.toggle("active", !bn); eBtn.setAttribute("aria-pressed", String(!bn));
   bBtn.classList.toggle("active", bn); bBtn.setAttribute("aria-pressed", String(bn));
-  document.getElementById("searchInput").placeholder = bn ? "লুক, রং, পিস খুঁজুন — যেমন “লিনেন” বা “ব্লেজার”" : "Search looks, colours, pieces — try “linen” or “blazer”";
+  document.getElementById("searchInput").placeholder = bn ? "কালজয়ী লুক খুঁজুন…" : "Search timeless looks…";
   document.getElementById("fbName").placeholder = bn ? "ঐচ্ছিক — আপনার নাম" : "Optional — your name";
   document.getElementById("fbMsg").placeholder = bn ? "কী ভালো লেগেছে? কী উন্নত করা উচিত?" : "What did you like? What should we improve?";
   translateStatic(l);
