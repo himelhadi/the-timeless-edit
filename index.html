@@ -310,7 +310,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <button data-cat="Men">Men</button><button data-cat="Women">Women</button><button data-cat="Kids">Kids</button><button data-cat="Accessories">Accessories</button>
 <button data-dept="complete">Complete the Look</button>
 <button data-dept="occasion">Shop by Occasion</button>
-<span class="sp"></span><span class="stat"><b>54</b> looks · <b>29</b> shop links live · curated by <b>Himel</b></span>
+<span class="sp"></span><span class="stat"><b>62</b> looks · <b>37</b> shop links live · curated by <b>Himel</b></span>
 </div></nav>
 
 <main class="wrap">
@@ -551,7 +551,7 @@ $('bnShop').onclick=function(){$('shop').scrollIntoView({behavior:'smooth'})};
 $('bnFlash').onclick=function(){$('flashSec').scrollIntoView({behavior:'smooth'})};
 $('backTop').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
 $('trend').innerHTML='<span class="lbl">Trending</span>'+['blazer','linen','dress','watch','suit','summer','coat'].map(function(t){return '<button class="trendbtn" data-trend="'+t+'"><svg class="ic-sm" style="width:11px;height:11px" aria-hidden="true"><use href="#i-spark"/></svg>'+t+'</button>'}).join('')
-+'<span class="tchip"><svg class="ic-sm" aria-hidden="true"><use href="#i-grid"/></svg><b>54</b> curated looks</span><span class="tchip"><svg class="ic-sm" aria-hidden="true"><use href="#i-bag"/></svg><b>29</b> shop links live</span><span class="tchip"><svg class="ic-sm" aria-hidden="true"><use href="#i-heart-fill"/></svg>Hand-picked by <b>Himel</b></span>';
++'<span class="tchip"><svg class="ic-sm" aria-hidden="true"><use href="#i-grid"/></svg><b>62</b> curated looks</span><span class="tchip"><svg class="ic-sm" aria-hidden="true"><use href="#i-bag"/></svg><b>37</b> shop links live</span><span class="tchip"><svg class="ic-sm" aria-hidden="true"><use href="#i-heart-fill"/></svg>Hand-picked by <b>Himel</b></span>';
 document.addEventListener('click',function(e){var t=e.target.closest('[data-trend]');if(t){state.q=t.dataset.trend;$('q').value=t.dataset.trend;state.savedOnly=false;render();$('shop').scrollIntoView({behavior:'smooth'})}});
 var occPick=[['Wedding','suit','look-45'],['Office','blazer','look-01'],['Summer','summer','look-52'],['Evening','evening','look-38']];
 $('occ').innerHTML=occPick.map(function(o){return '<button class="tile" data-trend="'+o[1]+'"><img src="'+IMG[o[2]]+'" alt="'+o[0]+' looks"><span>'+o[0]+'<small>Shop the edit</small></span></button>'}).join('');
