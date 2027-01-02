@@ -1,0 +1,16 @@
+name: Rename uploaded file
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "Muse"
+          git config user.email "muse@local"
+          git rm -q index.html
+          git mv the-timeless-edit-premium-draft.html index.html
+          git commit -m "Looks 77-78 live"
+          git push
